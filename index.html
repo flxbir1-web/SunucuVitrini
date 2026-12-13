@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0f17" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>SunucuVitrini — Sunucular, Steam DB &amp; Mağazalar</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand" id="resetLogo">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="7" rx="2"></rect>
+            <rect x="2" y="14" width="20" height="7" rx="2"></rect>
+            <line x1="6" y1="6.5" x2="6.01" y2="6.5"></line>
+            <line x1="6" y1="17.5" x2="6.01" y2="17.5"></line>
+          </svg>
+        </span>
+        <span class="brand-text">Sunucu<strong>Vitrini</strong></span>
+      </a>
+
+      <div class="nav-toggle-wrap hidden" id="mainNavWrap">
+        <button class="btn btn-ghost btn-sm nav-toggle-btn" id="btnToggleNav" type="button" aria-expanded="true" aria-controls="mainNavDrawer" title="Menüyü aç/kapat">
+          <span>☰</span>
+          <span id="activeNavLabel">Ana Sayfa</span>
+          <span class="nav-caret">▾</span>
+        </button>
+      </div>
+
+      <nav class="topbar-actions hidden" id="topbarActions">
+        <button class="btn btn-ghost btn-sm" id="btnFavoritesFilter" type="button" title="Favoriler">
+          <span class="star-icon">★</span> <span class="badge-count" id="favCount">0</span>
+        </button>
+        <button class="btn btn-ghost btn-sm" id="btnInstallApp" type="button" title="Uygulamayı indir veya kur">📲 Uygulama</button>
+        <button class="btn btn-ghost btn-sm" id="btnRefreshAll" type="button" title="Canlı verileri güncelle">↻ Canlı</button>
+        <button class="btn btn-primary btn-sm" id="btnOpenAddModal" type="button">+ Ekle</button>
+
+        <div class="user-menu" id="userMenu">
+          <span class="user-badge" id="userBadge"></span>
+          <button class="btn btn-amber btn-sm hidden" id="btnOpenAdmin" type="button">Admin</button>
+          <button class="btn btn-ghost btn-sm" id="btnLogout" type="button">Çıkış</button>
+        </div>
+      </nav>
+    </div>
+
+    <div class="main-nav-drawer hidden" id="mainNavDrawer">
+      <div class="container">
+        <div class="main-nav" id="mainNav" role="tablist" aria-label="Bölümler">
+          <button class="nav-pill active" type="button" data-view="home" id="navHome" role="tab">🏠 Ana Sayfa</button>
+          <button class="nav-pill" type="button" data-view="steamdb" id="navSteamdb" role="tab">🎮 Steam DB</button>
+          <button class="nav-pill" type="button" data-view="epic" id="navEpic" role="tab">🛒 Epic Games</button>
+          <button class="nav-pill" type="button" data-view="xbox" id="navXbox" role="tab">🟢 Xbox</button>
+          <button class="nav-pill" type="button" data-view="microsoft" id="navMicrosoft" role="tab">🪟 Microsoft</button>
+          <button class="nav-pill" type="button" data-view="playstation" id="navPlaystation" role="tab">🔵 PlayStation</button>
+          <button class="nav-pill" type="button" data-view="servers" id="navServers" role="tab">🖥️ Sunucular</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Giriş / Kayıt Kapısı -->
+    <section class="auth-gate" id="authGate">
+      <div class="auth-card">
+        <div class="auth-gate-head">
+          <h2>SunucuVitrini</h2>
+          <p>Devam etmek için giriş yap veya yeni şifre oluştur.</p>
+        </div>
+
+        <div class="auth-tabs" id="authGateTabs">
+          <button type="button" class="auth-tab active" data-auth-mode="login">Giriş Yap</button>
+          <button type="button" class="auth-tab" data-auth-mode="register">Kayıt Ol</button>
+        </div>
+
+        <form id="authForm" class="auth-form">
+          <div class="form-group">
+            <label for="authUsername">Kullanıcı Adı</label>
+            <input type="text" id="authUsername" placeholder="Kullanıcı adınız" required minlength="3" maxlength="24" autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label for="authPassword">Şifre</label>
+            <input type="password" id="authPassword" placeholder="En az 4 karakter" required minlength="4" autocomplete="current-password" />
+          </div>
+          <p class="form-error hidden" id="authError"></p>
+          <button type="submit" class="btn btn-primary" id="authSubmitBtn">Giriş Yap</button>
+        </form>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnAuthInstallApp" style="width:100%;margin-top:10px;">📲 Uygulamayı İndir (PC / Telefon)</button>
+      </div>
+    </section>
+
+    <div id="appShell" class="hidden">
+    <div id="homeView">
+      <section class="hero hero-compact">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <h1>Fiyat Karşılaştır &amp; Fırsatlar</h1>
+            <p class="hero-sub" id="homeSubline">Steam DB, Epic Games, Xbox, Microsoft ve PlayStation canlı fiyatlar</p>
+          </div>
+          <div class="stats-grid stats-4" aria-label="Özet">
+            <div class="stat-card">
+              <span class="stat-label">Kur (USD/TRY)</span>
+              <strong class="stat-value text-amber" id="homeStatRate">—</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Steam İndirim</span>
+              <strong class="stat-value text-sky" id="homeStatSteamDeals">—</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Epic İndirim</span>
+              <strong class="stat-value text-lime" id="homeStatEpicDeals">—</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Epic Bedava</span>
+              <strong class="stat-value text-emerald" id="homeStatFree">—</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls-section">
+        <div class="container">
+          <div class="compare-panel">
+            <form id="compareForm" class="compare-form">
+              <div class="search-box" style="flex:1">
+                <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="compareInput" placeholder="Hangisi daha ucuz? Örn: rdr 2, cyberpunk, gta 5, hogwarts..." autocomplete="off" required />
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Karşılaştır</button>
+            </form>
+
+            <div class="mode-pills" id="compareQuickChips" style="margin-top:10px;margin-bottom:0">
+              <button type="button" class="mode-pill" data-cmp-q="Red Dead Redemption 2">RDR 2</button>
+              <button type="button" class="mode-pill" data-cmp-q="Cyberpunk 2077">Cyberpunk 2077</button>
+              <button type="button" class="mode-pill" data-cmp-q="Hogwarts Legacy">Hogwarts Legacy</button>
+              <button type="button" class="mode-pill" data-cmp-q="Grand Theft Auto V Enhanced">GTA V</button>
+              <button type="button" class="mode-pill" data-cmp-q="Mount & Blade II: Bannerlord">Bannerlord</button>
+            </div>
+
+            <div id="compareResultBox" class="hidden" style="margin-top:14px;"></div>
+          </div>
+
+          <div class="giveaway-grid hidden" id="homeGiveawaysStrip" style="margin-top:14px;"></div>
+
+          <div class="compare-grid" id="featuredCompareGrid" style="margin-top:14px;"></div>
+
+          <div class="sub-free-panel hidden" id="homeSubFreeSection" style="margin-top:20px;">
+            <div class="home-col-head">
+              <h3>🎮 Abonelikle Ücretsiz Gelenler (Game Pass &amp; PS Plus)</h3>
+              <div class="sub-free-links">
+                <button type="button" class="btn-link" id="btnHomeGoXbox">Xbox Game Pass →</button>
+                <button type="button" class="btn-link" id="btnHomeGoPs">PS Plus →</button>
+              </div>
+            </div>
+            <div class="sub-free-grid" id="homeSubFreeGrid"></div>
+          </div>
+
+          <div class="news-panel hidden" id="homeNewsSection" style="margin-top:20px;">
+            <div class="home-col-head">
+              <h3>📰 Güncel Oyun Haberleri</h3>
+              <div class="sub-free-links">
+                <button type="button" class="btn-link" id="btnRefreshNews">↻ Haberleri Yenile</button>
+              </div>
+            </div>
+            <div class="home-news-grid" id="homeNewsGrid"></div>
+          </div>
+
+          <div class="home-deals-grid" style="margin-top:20px;">
+            <div class="home-deals-col">
+              <div class="home-col-head">
+                <h3>🔥 Steam İndirimdekiler</h3>
+                <button type="button" class="btn-link" id="btnHomeAllSteamDeals">Tümü →</button>
+              </div>
+              <div id="homeSteamDeals" class="home-deals-list"></div>
+            </div>
+
+            <div class="home-deals-col">
+              <div class="home-col-head">
+                <h3>🏷️ Epic İndirimdekiler</h3>
+                <button type="button" class="btn-link" id="btnHomeAllEpicDeals">Tümü →</button>
+              </div>
+              <div id="homeEpicDeals" class="home-deals-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="serversView" class="hidden">
+      <section class="hero hero-compact">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <h1>Oyun Sunucuları</h1>
+            <p class="hero-sub" id="serversSubline">Garry's Mod • Minecraft • CS2 • Rust (Canlı Sunucular)</p>
+          </div>
+
+          <div class="stats-grid stats-4" aria-label="İstatistikler">
+            <div class="stat-card">
+              <span class="stat-label">Sunucu</span>
+              <strong class="stat-value" id="statTotalServers">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Oyuncu</span>
+              <strong class="stat-value text-emerald" id="statOnlinePlayers">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Canlı API</span>
+              <strong class="stat-value text-sky" id="statLiveCount">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Oy</span>
+              <strong class="stat-value text-amber" id="statTotalVotes">0</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls-section">
+        <div class="container">
+          <div class="game-tabs" id="gameTabs" role="tablist" aria-label="Oyunlar"></div>
+          <div class="mode-pills hidden" id="modePills" aria-label="Modlar"></div>
+
+          <div class="filter-bar">
+            <div class="search-box">
+              <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" id="searchInput" placeholder="Sunucu, IP veya mod ara..." autocomplete="off" />
+            </div>
+
+            <div class="filter-controls">
+              <select id="modeSelect" aria-label="Mod">
+                <option value="all">Tüm Modlar</option>
+              </select>
+
+              <select id="sortSelect" aria-label="Sırala">
+                <option value="players">En Kalabalık</option>
+                <option value="votes">En Çok Oy</option>
+                <option value="ping">Düşük Ping</option>
+                <option value="newest">En Yeni</option>
+              </select>
+
+              <label class="toggle-chip">
+                <input type="checkbox" id="onlyOnlineToggle" checked />
+                <span>Çevrimiçi</span>
+              </label>
+
+              <label class="toggle-chip">
+                <input type="checkbox" id="notFullToggle" />
+                <span>Boş Yer</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="servers-section">
+        <div class="container">
+          <div class="results-header">
+            <p id="resultsSummary" class="results-summary"></p>
+            <button class="btn-link hidden" id="btnClearFilters" type="button">Sıfırla</button>
+          </div>
+
+          <div class="servers-grid" id="serversGrid"></div>
+
+          <div class="empty-state hidden" id="emptyState">
+            <h3>Sunucu bulunamadı</h3>
+            <button class="btn btn-primary btn-sm" id="btnEmptyReset" type="button">Tümünü Göster</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="steamdbView" class="hidden">
+      <section class="hero hero-compact">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <h1>Steam DB</h1>
+            <p class="hero-sub" id="steamSourceSub">Top 100 Canlı Steam Verisi</p>
+          </div>
+
+          <div class="stats-grid stats-4" aria-label="SteamDB İstatistikleri">
+            <div class="stat-card">
+              <span class="stat-label">CS2 Anlık</span>
+              <strong class="stat-value text-emerald" id="sdbStatCs2">—</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">GMod Anlık</span>
+              <strong class="stat-value text-sky" id="sdbStatGmod">—</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Rust Anlık</span>
+              <strong class="stat-value text-amber" id="sdbStatRust">—</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">İndirimli</span>
+              <strong class="stat-value text-lime" id="sdbStatDeals">0</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls-section">
+        <div class="container">
+          <div class="game-tabs" id="steamdbTabs" role="tablist" aria-label="SteamDB Listeleri">
+            <button type="button" class="game-tab active" style="--tab-accent: #38bdf8" data-sdb-tab="top_sellers" role="tab" aria-selected="true">
+              <span class="game-dot"></span>
+              <span>En Çok Alınanlar</span>
+            </button>
+            <button type="button" class="game-tab" style="--tab-accent: #10b981" data-sdb-tab="most_played" role="tab" aria-selected="false">
+              <span class="game-dot"></span>
+              <span>En Çok Oynananlar</span>
+            </button>
+            <button type="button" class="game-tab" style="--tab-accent: #a3e635" data-sdb-tab="deals" role="tab" aria-selected="false">
+              <span class="game-dot"></span>
+              <span>İndirimler</span>
+            </button>
+            <button type="button" class="game-tab" style="--tab-accent: #c084fc" data-sdb-tab="dlcs" role="tab" aria-selected="false">
+              <span class="game-dot"></span>
+              <span>DLC (Top 100)</span>
+            </button>
+          </div>
+
+          <div class="filter-bar">
+            <div class="search-box">
+              <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" id="sdbSearchInput" placeholder="Oyun ara..." autocomplete="off" />
+            </div>
+
+            <div class="filter-controls">
+              <select id="sdbSortSelect" aria-label="Sırala">
+                <option value="rank">Steam Sırası</option>
+                <option value="players">Anlık / Zirve</option>
+                <option value="discount">İndirim</option>
+                <option value="priceAsc">Fiyat (Artan)</option>
+              </select>
+
+              <label class="toggle-chip">
+                <input type="checkbox" id="sdbOnlyDiscountToggle" />
+                <span>İndirimde</span>
+              </label>
+
+              <button type="button" class="btn btn-ghost btn-sm" id="btnRefreshSteam">↻ Steam Güncelle</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="servers-section">
+        <div class="container">
+          <div class="results-header">
+            <p id="sdbSummary" class="results-summary">Yükleniyor...</p>
+            <button class="btn-link hidden" id="btnSdbReset" type="button">Sıfırla</button>
+          </div>
+
+          <div class="sdb-table-wrap" id="sdbTableWrap">
+            <table class="sdb-table">
+              <thead>
+                <tr>
+                  <th style="width:52px">#</th>
+                  <th>Oyun</th>
+                  <th>Anlık / Zirve</th>
+                  <th>Fiyat</th>
+                  <th style="text-align:right">İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="sdbTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="empty-state hidden" id="sdbEmpty">
+            <h3>Oyun bulunamadı</h3>
+            <button class="btn btn-primary btn-sm" id="btnSdbEmptyReset" type="button">Tümünü Göster</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="epicView" class="hidden">
+      <section class="hero hero-compact">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <h1>Epic Games</h1>
+            <p class="hero-sub" id="epicSourceSub">Top 100 Canlı Epic Games TR</p>
+          </div>
+
+          <div class="stats-grid stats-4" aria-label="Epic İstatistikleri">
+            <div class="stat-card">
+              <span class="stat-label">Popüler</span>
+              <strong class="stat-value text-sky" id="epicStatPop">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">İndirimli</span>
+              <strong class="stat-value text-lime" id="epicStatDeals">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Bedava Dağıtım</span>
+              <strong class="stat-value text-emerald" id="epicStatFree">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">DLC &amp; Paket</span>
+              <strong class="stat-value text-amber" id="epicStatTrend">0</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls-section">
+        <div class="container">
+          <div class="giveaway-grid hidden" id="epicGiveawaysStrip"></div>
+
+          <div class="game-tabs" id="epicTabs" role="tablist" aria-label="Epic Listeleri">
+            <button type="button" class="game-tab active" style="--tab-accent: #38bdf8" data-epic-tab="popular" role="tab" aria-selected="true">
+              <span class="game-dot"></span>
+              <span>En Popüler</span>
+            </button>
+            <button type="button" class="game-tab" style="--tab-accent: #10b981" data-epic-tab="giveaways" role="tab" aria-selected="false">
+              <span class="game-dot"></span>
+              <span>🎁 Bedava Dağıtılanlar</span>
+            </button>
+            <button type="button" class="game-tab" style="--tab-accent: #a3e635" data-epic-tab="deals" role="tab" aria-selected="false">
+              <span class="game-dot"></span>
+              <span>İndirimler</span>
+            </button>
+            <button type="button" class="game-tab" style="--tab-accent: #22c55e" data-epic-tab="free" role="tab" aria-selected="false">
+              <span class="game-dot"></span>
+              <span>Ücretsiz (F2P)</span>
+            </button>
+            <button type="button" class="game-tab" style="--tab-accent: #c084fc" data-epic-tab="addons" role="tab" aria-selected="false">
+              <span class="game-dot"></span>
+              <span>DLC &amp; Paketler</span>
+            </button>
+          </div>
+
+          <div class="filter-bar">
+            <div class="search-box">
+              <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" id="epicSearchInput" placeholder="Epic Games oyunu ara..." autocomplete="off" />
+            </div>
+
+            <div class="filter-controls">
+              <select id="epicSortSelect" aria-label="Sırala">
+                <option value="rank">Mağaza Sırası</option>
+                <option value="discount">İndirim</option>
+                <option value="priceAsc">Fiyat (Artan)</option>
+              </select>
+
+              <button type="button" class="btn btn-ghost btn-sm" id="btnRefreshEpic">↻ Epic Güncelle</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="servers-section">
+        <div class="container">
+          <div class="results-header">
+            <p id="epicSummary" class="results-summary">Yükleniyor...</p>
+            <button class="btn-link hidden" id="btnEpicReset" type="button">Sıfırla</button>
+          </div>
+
+          <div class="sdb-table-wrap" id="epicTableWrap">
+            <table class="sdb-table">
+              <thead>
+                <tr>
+                  <th style="width:52px">#</th>
+                  <th>Oyun</th>
+                  <th>Yayıncı</th>
+                  <th>Fiyat (TR)</th>
+                  <th style="text-align:right">İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="epicTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="empty-state hidden" id="epicEmpty">
+            <h3>Oyun bulunamadı</h3>
+            <button class="btn btn-primary btn-sm" id="btnEpicEmptyReset" type="button">Tümünü Göster</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="storeDbView" class="hidden">
+      <section class="hero hero-compact">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <h1 id="storeDbTitle">Xbox</h1>
+            <p class="hero-sub" id="storeDbSub">Top 100 Canlı Mağaza Verisi</p>
+          </div>
+
+          <div class="stats-grid stats-4" aria-label="Mağaza İstatistikleri">
+            <div class="stat-card">
+              <span class="stat-label">Listelenen</span>
+              <strong class="stat-value text-sky" id="storeStatAll">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">İndirimli</span>
+              <strong class="stat-value text-lime" id="storeStatDeals">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Ücretsiz</span>
+              <strong class="stat-value text-emerald" id="storeStatFree">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label" id="storeStatExtraLabel">Kur</span>
+              <strong class="stat-value text-amber" id="storeStatExtra">—</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls-section">
+        <div class="container">
+          <div class="game-tabs" id="storeDbTabs" role="tablist" aria-label="Mağaza Listeleri"></div>
+
+          <div class="filter-bar">
+            <div class="search-box">
+              <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" id="storeDbSearchInput" placeholder="Oyun ara..." autocomplete="off" />
+            </div>
+
+            <div class="filter-controls">
+              <select id="storeDbSortSelect" aria-label="Sırala">
+                <option value="rank">Mağaza Sırası</option>
+                <option value="discount">İndirim</option>
+                <option value="priceAsc">Fiyat (Artan)</option>
+              </select>
+
+              <button type="button" class="btn btn-ghost btn-sm" id="btnRefreshStoreDb">↻ Güncelle</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="servers-section">
+        <div class="container">
+          <div class="results-header">
+            <p id="storeDbSummary" class="results-summary">Yükleniyor...</p>
+            <button class="btn-link hidden" id="btnStoreDbReset" type="button">Sıfırla</button>
+          </div>
+
+          <div class="sdb-table-wrap" id="storeDbTableWrap">
+            <table class="sdb-table">
+              <thead>
+                <tr>
+                  <th style="width:52px">#</th>
+                  <th>Oyun</th>
+                  <th>Yayıncı</th>
+                  <th>Fiyat (TR)</th>
+                  <th style="text-align:right">İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="storeDbTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="empty-state hidden" id="storeDbEmpty">
+            <h3>Oyun bulunamadı</h3>
+            <button class="btn btn-primary btn-sm" id="btnStoreDbEmptyReset" type="button">Tümünü Göster</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="gamePageView" class="hidden">
+      <section class="servers-section" style="padding-top:22px;">
+        <div class="container">
+          <div style="margin-bottom:16px;">
+            <button type="button" class="btn btn-ghost btn-sm" id="btnGamePageBack">← Geri Dön</button>
+          </div>
+          <div id="gamePageContent"></div>
+        </div>
+      </section>
+    </div>
+    </div>
+  </main>
+
+  <footer class="footer hidden" id="appFooter">
+    <div class="container footer-inner">
+      <span><strong>SunucuVitrini</strong> • Canlı Steam &amp; Oyun Sunucu Portalı</span>
+    </div>
+  </footer>
+
+  <!-- Detay Modalı -->
+  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div>
+          <div class="modal-badges" id="detailBadges"></div>
+          <h2 id="detailTitle">Detay</h2>
+        </div>
+        <button class="icon-btn" id="closeDetailModal" type="button" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body" id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- Admin Panel Modalı -->
+  <div class="modal-backdrop hidden" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h2 id="adminTitle">👑 Admin Paneli</h2>
+        <button class="icon-btn" id="closeAdminModal" type="button" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="auth-tabs" id="adminTabs">
+          <button type="button" class="auth-tab active" data-admin-tab="users">Kullanıcılar</button>
+          <button type="button" class="auth-tab" data-admin-tab="servers">Sunucular</button>
+          <button type="button" class="auth-tab" data-admin-tab="password">Şifre Değiştir</button>
+        </div>
+        <div id="adminBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sunucu Ekle Modalı -->
+  <div class="modal-backdrop hidden" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="addModalTitle">Sunucu Ekle</h2>
+        <button class="icon-btn" id="closeAddModal" type="button" aria-label="Kapat">✕</button>
+      </div>
+      <form id="addServerForm" class="modal-body form-grid">
+        <div class="form-group">
+          <label for="inputGame">Oyun</label>
+          <select id="inputGame" required>
+            <option value="gmod">Garry's Mod</option>
+            <option value="minecraft">Minecraft</option>
+            <option value="cs2">CS2</option>
+            <option value="rust">Rust</option>
+            <option value="fivem">FiveM</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="inputMode">Mod</label>
+          <input type="text" id="inputMode" placeholder="DarkRP, Skyblock, TTT..." required />
+        </div>
+
+        <div class="form-group form-full">
+          <label for="inputName">Sunucu Adı</label>
+          <input type="text" id="inputName" placeholder="Örn: Anadolu DarkRP" required />
+        </div>
+
+        <div class="form-group">
+          <label for="inputIp">IP Adresi</label>
+          <input type="text" id="inputIp" placeholder="oyna.sunucu.net veya ip:port" required />
+        </div>
+
+        <div class="form-group">
+          <label for="inputMap">Harita / Sürüm</label>
+          <input type="text" id="inputMap" placeholder="1.21.4 veya rp_downtown" required />
+        </div>
+
+        <div class="form-group">
+          <label for="inputPlayers">Oyuncu</label>
+          <input type="number" id="inputPlayers" min="0" max="100000" value="10" required />
+        </div>
+
+        <div class="form-group">
+          <label for="inputMaxPlayers">Kapasite</label>
+          <input type="number" id="inputMaxPlayers" min="1" max="100000" value="100" required />
+        </div>
+
+        <div class="form-group form-full">
+          <label for="inputTags">Etiketler (virgülle)</label>
+          <input type="text" id="inputTags" placeholder="Türkçe, FastDL" />
+        </div>
+
+        <div class="form-group form-full">
+          <label for="inputDesc">Not</label>
+          <textarea id="inputDesc" rows="2" placeholder="Kısa açıklama..." required></textarea>
+        </div>
+
+        <div class="form-actions form-full">
+          <button type="button" class="btn btn-ghost" id="cancelAddModal">İptal</button>
+          <button type="submit" class="btn btn-primary">Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="modal" style="max-width:460px;">
+      <div class="modal-head">
+        <h3 id="installModalTitle">📲 Uygulamayı İndir / Kur</h3>
+        <button type="button" class="modal-close" id="closeInstallModal" aria-label="Kapat">×</button>
+      </div>
+      <div class="modal-body" style="display:flex;flex-direction:column;gap:14px;">
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;">
+          <div style="font-weight:700;margin-bottom:6px;">💻 Windows Masaüstü Uygulaması</div>
+          <p style="margin:0 0 10px;font-size:0.84rem;color:var(--text-muted);">
+            ZIP olarak indirip içindeki <strong>SunucuVitrini.exe</strong>'ye çift tıkladığında ayrı uygulama penceresinde açılır.
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="btn btn-primary btn-sm" href="/SunucuVitrini-Windows.zip" download="SunucuVitrini-Windows.zip">📥 İndir (.zip)</a>
+            <a class="btn btn-ghost btn-sm" href="/SunucuVitrini.exe" download="SunucuVitrini.exe">Doğrudan .exe</a>
+          </div>
+        </div>
+
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;">
+          <div style="font-weight:700;margin-bottom:6px;">📱 Telefon &amp; Tarayıcı (PWA)</div>
+          <p style="margin:0 0 8px;font-size:0.84rem;color:var(--text-muted);">
+            • <strong>PC (Edge / Chrome):</strong> Adres çubuğunun sağındaki <em>Uygulamayı yükle</em> simgesine bas.<br />
+            • <strong>Android (Chrome):</strong> Sağ üst menü (⋮) → <em>Uygulamayı yükle</em>.<br />
+            • <strong>iPhone (Safari):</strong> <em>Paylaş</em> → <em>Ana Ekrana Ekle</em>.
+          </p>
+          <button type="button" class="btn btn-amber btn-sm hidden" id="btnTriggerPwaInstall">⚡ Tarayıcıdan Şimdi Kur</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

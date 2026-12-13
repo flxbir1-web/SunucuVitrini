@@ -1,0 +1,1626 @@
+﻿[
+    {
+        "id":  "gmod-live-anka",
+        "game":  "gmod",
+        "mode":  "MilitaryRP",
+        "name":  "[TR] Anka WW2 1943 [Doğu Cephesi]",
+        "ip":  "185.137.98.33:27015",
+        "map":  "rp_ankadogu_v22",
+        "players":  60,
+        "maxPlayers":  100,
+        "ping":  28,
+        "online":  true,
+        "votes":  420,
+        "location":  "Türkiye",
+        "version":  "GMod",
+        "tags":  [
+                     "TR",
+                     "WW2 RP"
+                 ],
+        "desc":  "Türkiye merkezli aktif WW2 Doğu Cephesi MilitaryRP sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "Türkçe rol yapma topluluğu"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734002000,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186315
+    },
+    {
+        "id":  "gmod-live-gambit",
+        "game":  "gmod",
+        "mode":  "DarkRP",
+        "name":  "GAMBITRP | Free VIP",
+        "ip":  "212.22.93.215:27015",
+        "map":  "rp_bangclaw",
+        "players":  119,
+        "maxPlayers":  127,
+        "ping":  100,
+        "online":  true,
+        "votes":  388,
+        "location":  "Avrupa",
+        "version":  "GMod",
+        "tags":  [
+                     "DarkRP",
+                     "Yüksek Oyuncu"
+                 ],
+        "desc":  "Yüzlerce aktif oyuncuya sahip popüler DarkRP sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "127 kişilik kalabalık şehir"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001990,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186315
+    },
+    {
+        "id":  "gmod-live-garnet",
+        "game":  "gmod",
+        "mode":  "DarkRP",
+        "name":  "GarnetGaming DarkRP | Casino \u0026 Gangs",
+        "ip":  "193.243.190.55:27015",
+        "map":  "rp_downtown_tits_v2_xmas",
+        "players":  54,
+        "maxPlayers":  128,
+        "ping":  194,
+        "online":  true,
+        "votes":  310,
+        "location":  "Global",
+        "version":  "GMod",
+        "tags":  [
+                     "DarkRP",
+                     "FastDL"
+                 ],
+        "desc":  "2014\u0027ten beri aktif, düşük indirme boyutlu klasik DarkRP topluluğu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "Kısa indirme süresi"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001980,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186315
+    },
+    {
+        "id":  "gmod-live-prometheus",
+        "game":  "gmod",
+        "mode":  "DarkRP",
+        "name":  "Prometheus Networks | High Castle RP",
+        "ip":  "193.243.190.170:27015",
+        "map":  "rp_prometheus_newyork",
+        "players":  6,
+        "maxPlayers":  128,
+        "ping":  147,
+        "online":  true,
+        "votes":  195,
+        "location":  "Global",
+        "version":  "GMod",
+        "tags":  [
+                     "DarkRP",
+                     "Özel Harita"
+                 ],
+        "desc":  "Özel New York haritası üzerinde rol yapma sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "Özel RP haritası"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001970,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186315
+    },
+    {
+        "id":  "gmod-live-atmosphere",
+        "game":  "gmod",
+        "mode":  "DarkRP",
+        "name":  "Atmosphere RP | No P2W • FastDL",
+        "ip":  "31.76.230.212:27015",
+        "map":  "rp_southside_atmos",
+        "players":  0,
+        "maxPlayers":  128,
+        "ping":  111,
+        "online":  true,
+        "votes":  140,
+        "location":  "Avrupa",
+        "version":  "GMod",
+        "tags":  [
+                     "DarkRP",
+                     "FastDL"
+                 ],
+        "desc":  "Özel Southside haritası ve FastDL destekli DarkRP sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "FastDL aktif"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001960,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186315
+    },
+    {
+        "id":  "gmod-live-mefriendos",
+        "game":  "gmod",
+        "mode":  "DarkRP",
+        "name":  "MeFriendos | DarkRP DE/EN",
+        "ip":  "mefriendos.de:27015",
+        "map":  "rp_downtown_mefriendos_v2",
+        "players":  0,
+        "maxPlayers":  40,
+        "ping":  60,
+        "online":  true,
+        "votes":  112,
+        "location":  "Almanya",
+        "version":  "GMod",
+        "tags":  [
+                     "DarkRP",
+                     "EU"
+                 ],
+        "desc":  "Özel meslekler ve ekonomi sistemli Avrupa DarkRP sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "Düşük pingli Avrupa sunucusu"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001950,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186315
+    },
+    {
+        "id":  "gmod-live-notfound-ttt",
+        "game":  "gmod",
+        "mode":  "TTT",
+        "name":  "NotFound.Tech TTT #1",
+        "ip":  "193.243.190.10:27015",
+        "map":  "ttt_mc_terminal_a4_xn",
+        "players":  0,
+        "maxPlayers":  32,
+        "ping":  172,
+        "online":  true,
+        "votes":  165,
+        "location":  "Global",
+        "version":  "GMod",
+        "tags":  [
+                     "TTT",
+                     "Envanter"
+                 ],
+        "desc":  "Özel envanter sistemli Trouble in Terrorist Town sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "Özel envanter ve pointshop"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001940,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186315
+    },
+    {
+        "id":  "gmod-live-vanilla-ttt",
+        "game":  "gmod",
+        "mode":  "TTT",
+        "name":  "Basically Vanilla TTT",
+        "ip":  "45.45.237.147:27015",
+        "map":  "ttt_westwood_v4_opt",
+        "players":  0,
+        "maxPlayers":  32,
+        "ping":  180,
+        "online":  true,
+        "votes":  124,
+        "location":  "Global",
+        "version":  "GMod",
+        "tags":  [
+                     "TTT",
+                     "Vanilla"
+                 ],
+        "desc":  "Sade, hızlı turlu klasik TTT sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "Klasik TTT kuralları"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001930,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186315
+    },
+    {
+        "id":  "gmod-live-prophunt",
+        "game":  "gmod",
+        "mode":  "Prop Hunt",
+        "name":  "Vanilla+ Prop Hunt [No Downloads]",
+        "ip":  "208.103.169.108:27024",
+        "map":  "ph_zombie_bunker_xmasv1",
+        "players":  0,
+        "maxPlayers":  32,
+        "ping":  63,
+        "online":  true,
+        "votes":  152,
+        "location":  "Global",
+        "version":  "GMod",
+        "tags":  [
+                     "Prop Hunt",
+                     "İndirmesiz"
+                 ],
+        "desc":  "Ek indirme gerektirmeyen sade Prop Hunt saklambaç sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "Hızlı giriş"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001920,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186315
+    },
+    {
+        "id":  "gmod-live-deathrun",
+        "game":  "gmod",
+        "mode":  "Deathrun",
+        "name":  "[EU] Deathrun by HSNGaming.de",
+        "ip":  "94.130.132.169:27085",
+        "map":  "deathrun_simpsons_ff",
+        "players":  0,
+        "maxPlayers":  32,
+        "ping":  65,
+        "online":  true,
+        "votes":  135,
+        "location":  "Almanya",
+        "version":  "GMod",
+        "tags":  [
+                     "Deathrun",
+                     "Parkur"
+                 ],
+        "desc":  "Avrupa lokasyonlu klasik Deathrun tuzak ve parkur sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "Düşük Avrupa pingi"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001918,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186315
+    },
+    {
+        "id":  "gmod-live-sandbox",
+        "game":  "gmod",
+        "mode":  "Sandbox",
+        "name":  "EU Sandbox | gm_construct",
+        "ip":  "138.201.155.80:27015",
+        "map":  "gm_construct",
+        "players":  0,
+        "maxPlayers":  32,
+        "ping":  62,
+        "online":  true,
+        "votes":  148,
+        "location":  "Almanya",
+        "version":  "GMod",
+        "tags":  [
+                     "Sandbox",
+                     "Build"
+                 ],
+        "desc":  "Serbest inşa ve Wiremod destekli Avrupa Sandbox sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "Serbest Sandbox"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001916,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186315
+    },
+    {
+        "id":  "mc-live-craftrise",
+        "game":  "minecraft",
+        "mode":  "Skyblock",
+        "name":  "CraftRise Network",
+        "ip":  "oyna.craftrise.tc",
+        "map":  "Lobby",
+        "players":  1710,
+        "maxPlayers":  10000,
+        "ping":  18,
+        "online":  true,
+        "votes":  620,
+        "location":  "Türkiye",
+        "version":  "1.8 - 1.21",
+        "tags":  [
+                     "TR",
+                     "Skyblock"
+                 ],
+        "desc":  "Türkiye\u0027nin en büyük Minecraft BedWars ve Skyblock ağı. (Canlı mcsrvstat sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu",
+                         "Türkçe topluluk"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001910,
+        "liveSource":  "mcsrvstat",
+        "lastSynced":  1797186315
+    },
+    {
+        "id":  "mc-live-donutsmp",
+        "game":  "minecraft",
+        "mode":  "Survival",
+        "name":  "DonutSMP",
+        "ip":  "donutsmp.net",
+        "map":  "Survival",
+        "players":  28366,
+        "maxPlayers":  50000,
+        "ping":  92,
+        "online":  true,
+        "votes":  710,
+        "location":  "Global",
+        "version":  "1.20 - 1.21",
+        "tags":  [
+                     "SMP",
+                     "Survival"
+                 ],
+        "desc":  "On binlerce aktif oyunculu rekabetçi Hardcore Survival SMP sunucusu. (Canlı mcsrvstat sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu",
+                         "Dev Survival SMP"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001909,
+        "liveSource":  "mcsrvstat",
+        "lastSynced":  1797186315
+    },
+    {
+        "id":  "mc-live-mineberry",
+        "game":  "minecraft",
+        "mode":  "Survival",
+        "name":  "Mineberry Network",
+        "ip":  "play.mineberry.org",
+        "map":  "Hub",
+        "players":  3267,
+        "maxPlayers":  10000,
+        "ping":  54,
+        "online":  true,
+        "votes":  345,
+        "location":  "Avrupa",
+        "version":  "1.8 - 1.21",
+        "tags":  [
+                     "Survival",
+                     "BedWars"
+                 ],
+        "desc":  "Avrupa merkezli yüksek oyunculu Survival ve MiniGames ağı. (Canlı mcsrvstat sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu",
+                         "Düşük Avrupa pingi"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001908,
+        "liveSource":  "mcsrvstat",
+        "lastSynced":  1797186315
+    },
+    {
+        "id":  "mc-live-cubecraft",
+        "game":  "minecraft",
+        "mode":  "MiniGames",
+        "name":  "CubeCraft Games",
+        "ip":  "play.cubecraft.net",
+        "map":  "Lobby",
+        "players":  1268,
+        "maxPlayers":  20000,
+        "ping":  55,
+        "online":  true,
+        "votes":  430,
+        "location":  "Avrupa",
+        "version":  "1.20 - 1.21",
+        "tags":  [
+                     "EggWars",
+                     "SkyWars"
+                 ],
+        "desc":  "EggWars, SkyWars ve Tower Defence ile ünlü Avrupa Minecraft ağı. (Canlı mcsrvstat sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu",
+                         "EggWars \u0026 SkyWars"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001907,
+        "liveSource":  "mcsrvstat",
+        "lastSynced":  1797186315
+    },
+    {
+        "id":  "mc-live-manacube",
+        "game":  "minecraft",
+        "mode":  "Skyblock",
+        "name":  "ManaCube",
+        "ip":  "play.manacube.com",
+        "map":  "Hub",
+        "players":  1273,
+        "maxPlayers":  5000,
+        "ping":  90,
+        "online":  true,
+        "votes":  310,
+        "location":  "Global",
+        "version":  "1.18 - 1.21",
+        "tags":  [
+                     "Skyblock",
+                     "Parkour"
+                 ],
+        "desc":  "Parkour, Skyblock, Olympus ve Prison modlarıyla büyük topluluk sunucusu. (Canlı mcsrvstat sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu",
+                         "Parkour \u0026 Skyblock"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001906,
+        "liveSource":  "mcsrvstat",
+        "lastSynced":  1797186315
+    },
+    {
+        "id":  "mc-live-mccentral",
+        "game":  "minecraft",
+        "mode":  "Prison",
+        "name":  "MCCentral",
+        "ip":  "play.mccentral.org",
+        "map":  "Hub",
+        "players":  1016,
+        "maxPlayers":  5000,
+        "ping":  94,
+        "online":  true,
+        "votes":  290,
+        "location":  "Global",
+        "version":  "1.8 - 1.21",
+        "tags":  [
+                     "Prison",
+                     "Skyblock"
+                 ],
+        "desc":  "Klasik Prison, Factions ve Skyblock deneyimi sunan köklü Minecraft ağı. (Canlı mcsrvstat sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu",
+                         "Prison \u0026 Factions"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001905,
+        "liveSource":  "mcsrvstat",
+        "lastSynced":  1797186315
+    },
+    {
+        "id":  "mc-live-mineland",
+        "game":  "minecraft",
+        "mode":  "Creative",
+        "name":  "Mineland Network",
+        "ip":  "play.mineland.net",
+        "map":  "Creative",
+        "players":  193,
+        "maxPlayers":  5000,
+        "ping":  60,
+        "online":  true,
+        "votes":  215,
+        "location":  "Avrupa",
+        "version":  "1.16 - 1.21",
+        "tags":  [
+                     "Creative",
+                     "Build"
+                 ],
+        "desc":  "Oyuncuların kendi mini oyunlarını kodlayabildiği Creative+ sunucusu. (Canlı mcsrvstat sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu",
+                         "Creative+ kodlama"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001904,
+        "liveSource":  "mcsrvstat",
+        "lastSynced":  1797186315
+    },
+    {
+        "id":  "cs2-live-vice-jb",
+        "game":  "cs2",
+        "mode":  "Jailbreak",
+        "name":  "VICE JAILBREAK | TR",
+        "ip":  "185.193.165.36:27015",
+        "map":  "jb_clouds_beta02",
+        "players":  30,
+        "maxPlayers":  64,
+        "ping":  25,
+        "online":  true,
+        "votes":  360,
+        "location":  "Türkiye",
+        "version":  "CS2",
+        "tags":  [
+                     "TR",
+                     "Jailbreak"
+                 ],
+        "desc":  "Türkiye lokasyonlu kalabalık CS2 Jailbreak sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "TR Jailbreak"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001896,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186315
+    },
+    {
+        "id":  "cs2-live-zirve-jb",
+        "game":  "cs2",
+        "mode":  "Jailbreak",
+        "name":  "[TR] Zirve Jailbreak",
+        "ip":  "185.193.165.50:27015",
+        "map":  "jb_buyukisyan",
+        "players":  30,
+        "maxPlayers":  64,
+        "ping":  26,
+        "online":  true,
+        "votes":  340,
+        "location":  "Türkiye",
+        "version":  "CS2",
+        "tags":  [
+                     "TR",
+                     "Jailbreak"
+                 ],
+        "desc":  "Türkçe komutçu ve isyan sistemli aktif CS2 Jailbreak sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "TR Jailbreak"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001895,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186315
+    },
+    {
+        "id":  "cs2-live-imparator-jb",
+        "game":  "cs2",
+        "mode":  "Jailbreak",
+        "name":  "[TR] IMPARATOR JAILBREAK",
+        "ip":  "185.193.165.13:27015",
+        "map":  "jb_imparator",
+        "players":  17,
+        "maxPlayers":  64,
+        "ping":  27,
+        "online":  true,
+        "votes":  285,
+        "location":  "Türkiye",
+        "version":  "CS2",
+        "tags":  [
+                     "TR",
+                     "Jailbreak"
+                 ],
+        "desc":  "Aktif Türkçe CS2 Jailbreak topluluk sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "TR Jailbreak"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001894,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186315
+    },
+    {
+        "id":  "cs2-live-mad-awp",
+        "game":  "cs2",
+        "mode":  "AWP",
+        "name":  "[TR] MAD? AWP LEGO",
+        "ip":  "185.193.165.2:27015",
+        "map":  "awp_lego_2",
+        "players":  9,
+        "maxPlayers":  32,
+        "ping":  25,
+        "online":  true,
+        "votes":  240,
+        "location":  "Türkiye",
+        "version":  "CS2",
+        "tags":  [
+                     "TR",
+                     "AWP Lego"
+                 ],
+        "desc":  "Klasik awp_lego_2 haritasında düşük pingli TR AWP sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "AWP Lego"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001893,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186315
+    },
+    {
+        "id":  "cs2-live-runaway-surf",
+        "game":  "cs2",
+        "mode":  "Surf",
+        "name":  "RunAway | SURF Timer (TR)",
+        "ip":  "185.171.25.76:27015",
+        "map":  "surf_utopia_njv",
+        "players":  5,
+        "maxPlayers":  32,
+        "ping":  38,
+        "online":  true,
+        "votes":  225,
+        "location":  "Türkiye",
+        "version":  "CS2",
+        "tags":  [
+                     "TR",
+                     "Surf"
+                 ],
+        "desc":  "Timer ve derecelendirme sistemli TR CS2 Surf sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "Surf Timer"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001892,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186315
+    },
+    {
+        "id":  "cs2-live-runaway-awp",
+        "game":  "cs2",
+        "mode":  "AWP",
+        "name":  "RunAway | AWP (!ws !knife)",
+        "ip":  "185.171.25.77:27015",
+        "map":  "awp_lego_2",
+        "players":  0,
+        "maxPlayers":  24,
+        "ping":  39,
+        "online":  true,
+        "votes":  195,
+        "location":  "Türkiye",
+        "version":  "CS2",
+        "tags":  [
+                     "TR",
+                     "AWP"
+                 ],
+        "desc":  "!ws ve !knife destekli Türkiye lokasyonlu CS2 AWP sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "TR AWP"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001891,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186315
+    },
+    {
+        "id":  "rust-live-rustoria-eulong",
+        "game":  "rust",
+        "mode":  "Vanilla",
+        "name":  "Rustoria.co - EU Long",
+        "ip":  "vanilla.rustoria.uk:28015",
+        "map":  "Procedural Map",
+        "players":  243,
+        "maxPlayers":  500,
+        "ping":  85,
+        "online":  true,
+        "votes":  460,
+        "location":  "Avrupa",
+        "version":  "Rust",
+        "tags":  [
+                     "Vanilla",
+                     "EU Long"
+                 ],
+        "desc":  "Aylık wipe dönen yüksek oyunculu Avrupa Vanilla Rust sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "Aylık Vanilla Wipe"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001879,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186315
+    },
+    {
+        "id":  "rust-live-moose-eumondays",
+        "game":  "rust",
+        "mode":  "Monday Wipe",
+        "name":  "Rusty Moose | EU Mondays",
+        "ip":  "208.103.169.221:28015",
+        "map":  "Procedural Map",
+        "players":  79,
+        "maxPlayers":  300,
+        "ping":  88,
+        "online":  true,
+        "votes":  315,
+        "location":  "Avrupa",
+        "version":  "Rust",
+        "tags":  [
+                     "Monday Wipe",
+                     "Vanilla"
+                 ],
+        "desc":  "Her pazartesi wipe atan popüler Avrupa Rusty Moose sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "Pazartesi Wipe"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001878,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186315
+    },
+    {
+        "id":  "rust-live-rustoria-usmondays",
+        "game":  "rust",
+        "mode":  "Monday Wipe",
+        "name":  "Rustoria.co - US Mondays",
+        "ip":  "208.103.169.85:28015",
+        "map":  "Procedural Map",
+        "players":  10,
+        "maxPlayers":  300,
+        "ping":  155,
+        "online":  true,
+        "votes":  230,
+        "location":  "Global",
+        "version":  "Rust",
+        "tags":  [
+                     "Monday Wipe",
+                     "Vanilla"
+                 ],
+        "desc":  "Pazartesi wipe takvimli Rustoria US sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "Pazartesi Wipe"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001877,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186315
+    },
+    {
+        "id":  "gmod-live-superior",
+        "game":  "gmod",
+        "mode":  "DarkRP",
+        "name":  "SuperiorServers.co - Danktown",
+        "ip":  "208.103.169.12:27015",
+        "map":  "rp_danktown_rc6a",
+        "players":  53,
+        "maxPlayers":  128,
+        "ping":  71,
+        "online":  true,
+        "votes":  340,
+        "location":  "Global",
+        "version":  "GMod",
+        "tags":  [
+                     "DarkRP",
+                     "Popüler"
+                 ],
+        "desc":  "Özel Danktown haritası ve gelişmiş meslek sistemli popüler DarkRP sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "Özel Danktown haritası"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001915,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186257
+    },
+    {
+        "id":  "gmod-live-sunrust-zs",
+        "game":  "gmod",
+        "mode":  "Zombie Survival",
+        "name":  "Sunrust - Zombie Survival",
+        "ip":  "193.243.190.32:27015",
+        "map":  "zs_urban_city_v1a",
+        "players":  111,
+        "maxPlayers":  128,
+        "ping":  150,
+        "online":  true,
+        "votes":  365,
+        "location":  "Global",
+        "version":  "GMod",
+        "tags":  [
+                     "Zombie Survival",
+                     "128 Kişilik"
+                 ],
+        "desc":  "128 kişilik kalabalık dalga tabanlı hayatta kalma (Zombie Survival) sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "Yüksek oyuncu sayısı"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001914,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186257
+    },
+    {
+        "id":  "gmod-live-ageofclones",
+        "game":  "gmod",
+        "mode":  "StarWarsRP",
+        "name":  "Age of Clones | Clone Wars RP",
+        "ip":  "94.199.215.95:27015",
+        "map":  "rp_bananakin_gn",
+        "players":  73,
+        "maxPlayers":  128,
+        "ping":  130,
+        "online":  true,
+        "votes":  290,
+        "location":  "Avrupa",
+        "version":  "GMod",
+        "tags":  [
+                     "StarWarsRP",
+                     "Clone Wars"
+                 ],
+        "desc":  "Star Wars Clone Wars temalı özel rol yapma sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "Özel Clone Wars sistemi"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001913,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186257
+    },
+    {
+        "id":  "gmod-live-embercity",
+        "game":  "gmod",
+        "mode":  "DarkRP",
+        "name":  "[EU] Ember City RP | DarkRP",
+        "ip":  "93.148.15.170:27015",
+        "map":  "rp_downtown_tits_v2",
+        "players":  1,
+        "maxPlayers":  64,
+        "ping":  120,
+        "online":  true,
+        "votes":  118,
+        "location":  "Avrupa",
+        "version":  "GMod",
+        "tags":  [
+                     "DarkRP",
+                     "EU"
+                 ],
+        "desc":  "Avrupa merkezli özel arayüz, banka ve casino sistemli DarkRP sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "Özel arayüz ve ekonomi"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001912,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186257
+    },
+    {
+        "id":  "gmod-live-zcity",
+        "game":  "gmod",
+        "mode":  "Homicide",
+        "name":  "Based Z-City | Homicide \u0026 SCP",
+        "ip":  "187.124.27.226:27015",
+        "map":  "ttt_forest_final",
+        "players":  0,
+        "maxPlayers":  18,
+        "ping":  139,
+        "online":  true,
+        "votes":  105,
+        "location":  "Global",
+        "version":  "GMod",
+        "tags":  [
+                     "Homicide",
+                     "SCP"
+                 ],
+        "desc":  "Homicide, SCP ve özel silah modlarıyla çoklu oyun modu sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "Homicide \u0026 SCP modları"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001911,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186257
+    },
+    {
+        "id":  "mc-live-hypixel",
+        "game":  "minecraft",
+        "mode":  "MiniGames",
+        "name":  "Hypixel Network",
+        "ip":  "mc.hypixel.net",
+        "map":  "Lobby",
+        "players":  32237,
+        "maxPlayers":  200000,
+        "ping":  95,
+        "online":  true,
+        "votes":  980,
+        "location":  "Global",
+        "version":  "1.8 - 1.21",
+        "tags":  [
+                     "BedWars",
+                     "SkyBlock"
+                 ],
+        "desc":  "Dünyanın en büyük Minecraft BedWars, SkyBlock ve MiniGames ağı. (Canlı mcsrvstat sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu",
+                         "BedWars, SkyBlock, SkyWars"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001909,
+        "liveSource":  "mcsrvstat",
+        "lastSynced":  1797186257
+    },
+    {
+        "id":  "mc-live-minehut",
+        "game":  "minecraft",
+        "mode":  "MiniGames",
+        "name":  "Minehut Network",
+        "ip":  "mc.minehut.com",
+        "map":  "Lobby",
+        "players":  4834,
+        "maxPlayers":  10000,
+        "ping":  90,
+        "online":  true,
+        "votes":  410,
+        "location":  "Global",
+        "version":  "1.7 - 1.21",
+        "tags":  [
+                     "SMP",
+                     "MiniGames"
+                 ],
+        "desc":  "Binlerce topluluk sunucusuna açılan dev Minecraft lobi ağı. (Canlı mcsrvstat sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu",
+                         "SMP \u0026 MiniGames"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001908,
+        "liveSource":  "mcsrvstat",
+        "lastSynced":  1797186257
+    },
+    {
+        "id":  "mc-live-pika",
+        "game":  "minecraft",
+        "mode":  "Skyblock",
+        "name":  "PikaNetwork",
+        "ip":  "play.pika-network.net",
+        "map":  "Hub",
+        "players":  2404,
+        "maxPlayers":  6500,
+        "ping":  55,
+        "online":  true,
+        "votes":  380,
+        "location":  "Avrupa",
+        "version":  "1.7 - 1.21",
+        "tags":  [
+                     "BedWars",
+                     "Skyblock"
+                 ],
+        "desc":  "Avrupa merkezli yüksek oyunculu BedWars, Skyblock ve Practice ağı. (Canlı mcsrvstat sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu",
+                         "Düşük pingli Avrupa ağı"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001907,
+        "liveSource":  "mcsrvstat",
+        "lastSynced":  1797186257
+    },
+    {
+        "id":  "mc-live-hoplite",
+        "game":  "minecraft",
+        "mode":  "PvP",
+        "name":  "Hoplite Battle Royale",
+        "ip":  "hoplite.gg",
+        "map":  "Arena",
+        "players":  1727,
+        "maxPlayers":  5000,
+        "ping":  95,
+        "online":  true,
+        "votes":  355,
+        "location":  "Global",
+        "version":  "1.20 - 1.21",
+        "tags":  [
+                     "Battle Royale",
+                     "PvP"
+                 ],
+        "desc":  "Özel efsanevi silahlı Minecraft Battle Royale ve Civ sunucusu. (Canlı mcsrvstat sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu",
+                         "Battle Royale modu"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001906,
+        "liveSource":  "mcsrvstat",
+        "lastSynced":  1797186257
+    },
+    {
+        "id":  "mc-live-complex",
+        "game":  "minecraft",
+        "mode":  "Pixelmon",
+        "name":  "Complex Gaming",
+        "ip":  "hub.mc-complex.com",
+        "map":  "Hub",
+        "players":  1703,
+        "maxPlayers":  3000,
+        "ping":  105,
+        "online":  true,
+        "votes":  330,
+        "location":  "Global",
+        "version":  "1.16 - 1.21",
+        "tags":  [
+                     "Pixelmon",
+                     "Skyblock"
+                 ],
+        "desc":  "En büyük Pixelmon, Cobblemon ve Skyblock topluluk sunucularından biri. (Canlı mcsrvstat sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu",
+                         "Pixelmon \u0026 Skyblock"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001905,
+        "liveSource":  "mcsrvstat",
+        "lastSynced":  1797186257
+    },
+    {
+        "id":  "mc-live-universocraft",
+        "game":  "minecraft",
+        "mode":  "MiniGames",
+        "name":  "UniversoCraft",
+        "ip":  "mc.universocraft.com",
+        "map":  "Lobby",
+        "players":  1646,
+        "maxPlayers":  20000,
+        "ping":  80,
+        "online":  true,
+        "votes":  315,
+        "location":  "Global",
+        "version":  "1.8 - 1.21",
+        "tags":  [
+                     "BedWars",
+                     "Survival"
+                 ],
+        "desc":  "BedWars, EggWars, SkyWars ve Survival modlarıyla dev ağ. (Canlı mcsrvstat sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu",
+                         "Çoklu oyun modları"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001904,
+        "liveSource":  "mcsrvstat",
+        "lastSynced":  1797186257
+    },
+    {
+        "id":  "mc-live-wynncraft",
+        "game":  "minecraft",
+        "mode":  "RPG",
+        "name":  "Wynncraft MMORPG",
+        "ip":  "play.wynncraft.com",
+        "map":  "Wynn",
+        "players":  1369,
+        "maxPlayers":  2000,
+        "ping":  95,
+        "online":  true,
+        "votes":  440,
+        "location":  "Global",
+        "version":  "1.20 - 1.21",
+        "tags":  [
+                     "MMORPG",
+                     "Görevler"
+                 ],
+        "desc":  "Modsuz çalışan dev açık dünya Minecraft MMORPG sunucusu. (Canlı mcsrvstat sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu",
+                         "Sınıflar, zindanlar ve görevler"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001903,
+        "liveSource":  "mcsrvstat",
+        "lastSynced":  1797186257
+    },
+    {
+        "id":  "mc-live-2b2t",
+        "game":  "minecraft",
+        "mode":  "Anarchy",
+        "name":  "2b2t Anarchy",
+        "ip":  "2b2t.org",
+        "map":  "Overworld",
+        "players":  1191,
+        "maxPlayers":  2000,
+        "ping":  110,
+        "online":  true,
+        "votes":  390,
+        "location":  "Global",
+        "version":  "1.20 - 1.21",
+        "tags":  [
+                     "Anarchy",
+                     "Kuralsız"
+                 ],
+        "desc":  "2010\u0027dan beri açık, kuralsız en eski Minecraft Anarchy sunucusu. (Canlı mcsrvstat sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu",
+                         "Sıfırlanmayan tarihî harita"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001902,
+        "liveSource":  "mcsrvstat",
+        "lastSynced":  1797186257
+    },
+    {
+        "id":  "mc-live-jartex",
+        "game":  "minecraft",
+        "mode":  "Prison",
+        "name":  "JartexNetwork",
+        "ip":  "play.jartexnetwork.com",
+        "map":  "Hub",
+        "players":  790,
+        "maxPlayers":  5000,
+        "ping":  58,
+        "online":  true,
+        "votes":  275,
+        "location":  "Avrupa",
+        "version":  "1.8 - 1.21",
+        "tags":  [
+                     "Prison",
+                     "BedWars"
+                 ],
+        "desc":  "Avrupa merkezli Prison, Skyblock, Factions ve BedWars sunucusu. (Canlı mcsrvstat sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu",
+                         "Düşük pingli Avrupa sunucusu"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001901,
+        "liveSource":  "mcsrvstat",
+        "lastSynced":  1797186257
+    },
+    {
+        "id":  "mc-live-mcci",
+        "game":  "minecraft",
+        "mode":  "MiniGames",
+        "name":  "MCC Island",
+        "ip":  "play.mccisland.net",
+        "map":  "Island",
+        "players":  496,
+        "maxPlayers":  2000,
+        "ping":  85,
+        "online":  true,
+        "votes":  310,
+        "location":  "Global",
+        "version":  "1.21+",
+        "tags":  [
+                     "MCC",
+                     "MiniGames"
+                 ],
+        "desc":  "MC Championship resmi topluluk mini oyun sunucusu. (Canlı mcsrvstat sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu",
+                         "Resmi MCC oyunları"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001900,
+        "liveSource":  "mcsrvstat",
+        "lastSynced":  1797186257
+    },
+    {
+        "id":  "mc-live-purpleprison",
+        "game":  "minecraft",
+        "mode":  "Prison",
+        "name":  "Purple Prison",
+        "ip":  "purpleprison.org",
+        "map":  "Prison",
+        "players":  420,
+        "maxPlayers":  1000,
+        "ping":  98,
+        "online":  true,
+        "votes":  230,
+        "location":  "Global",
+        "version":  "1.8 - 1.21",
+        "tags":  [
+                     "OP Prison",
+                     "PvP"
+                 ],
+        "desc":  "Klasik ve yüksek tempolu OP Prison \u0026 PvP sunucusu. (Canlı mcsrvstat sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu",
+                         "OP Prison ekonomisi"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001899,
+        "liveSource":  "mcsrvstat",
+        "lastSynced":  1797186257
+    },
+    {
+        "id":  "mc-live-pvplegacy",
+        "game":  "minecraft",
+        "mode":  "PvP",
+        "name":  "PvP Legacy",
+        "ip":  "play.pvplegacy.net",
+        "map":  "Duels",
+        "players":  391,
+        "maxPlayers":  1000,
+        "ping":  95,
+        "online":  true,
+        "votes":  260,
+        "location":  "Global",
+        "version":  "1.21",
+        "tags":  [
+                     "1.21 PvP",
+                     "Duels"
+                 ],
+        "desc":  "Modern 1.21 PvP düello ve kit antrenman sunucusu. (Canlı mcsrvstat sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu",
+                         "Özel kitli 1v1 / takım düelloları"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001898,
+        "liveSource":  "mcsrvstat",
+        "lastSynced":  1797186257
+    },
+    {
+        "id":  "cs2-live-turkisharmy-pub",
+        "game":  "cs2",
+        "mode":  "Public",
+        "name":  "TurkishArmy | PRO PUBLIC! (TR)",
+        "ip":  "185.193.165.12:27015",
+        "map":  "de_mirage",
+        "players":  29,
+        "maxPlayers":  44,
+        "ping":  40,
+        "online":  true,
+        "votes":  310,
+        "location":  "Türkiye",
+        "version":  "CS2",
+        "tags":  [
+                     "TR",
+                     "Pro Public"
+                 ],
+        "desc":  "Türkiye lokasyonlu yüksek oyunculu Pro Public CS2 sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "Düşük TR ping"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001890,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186257
+    },
+    {
+        "id":  "cs2-live-runaway-dm",
+        "game":  "cs2",
+        "mode":  "Deathmatch",
+        "name":  "RunAway | DEATHMATCH FFA-DM (TR)",
+        "ip":  "185.171.25.75:27015",
+        "map":  "de_dust2",
+        "players":  13,
+        "maxPlayers":  20,
+        "ping":  45,
+        "online":  true,
+        "votes":  275,
+        "location":  "Türkiye",
+        "version":  "CS2",
+        "tags":  [
+                     "TR",
+                     "FFA-DM"
+                 ],
+        "desc":  "MultiCFG destekli Türkiye lokasyonlu hızlı FFA Deathmatch sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "MultiCFG ısınma modu"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001889,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186257
+    },
+    {
+        "id":  "cs2-live-rushtr-dm",
+        "game":  "cs2",
+        "mode":  "Deathmatch",
+        "name":  "[TR] RushTR | Deathmatch",
+        "ip":  "185.171.25.28:27015",
+        "map":  "de_dust2",
+        "players":  10,
+        "maxPlayers":  20,
+        "ping":  41,
+        "online":  true,
+        "votes":  220,
+        "location":  "Türkiye",
+        "version":  "CS2",
+        "tags":  [
+                     "TR",
+                     "DM"
+                 ],
+        "desc":  "FPS dostu Türkiye lokasyonlu CS2 Deathmatch sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "Düşük TR ping"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001888,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186257
+    },
+    {
+        "id":  "cs2-live-runaway-retake2",
+        "game":  "cs2",
+        "mode":  "Retake",
+        "name":  "RunAway | Retake #2 (TR)",
+        "ip":  "185.171.25.82:27015",
+        "map":  "de_anubis",
+        "players":  10,
+        "maxPlayers":  10,
+        "ping":  41,
+        "online":  true,
+        "votes":  245,
+        "location":  "Türkiye",
+        "version":  "CS2",
+        "tags":  [
+                     "TR",
+                     "Retake"
+                 ],
+        "desc":  "Bomba kurulu senaryo pratiği için aktif TR Retake #2 sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "Rekabetçi Retake pratiği"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001887,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186257
+    },
+    {
+        "id":  "cs2-live-helios-retake",
+        "game":  "cs2",
+        "mode":  "Retake",
+        "name":  "Heliosgaming.net | Retake (TR)",
+        "ip":  "185.171.25.33:27015",
+        "map":  "de_dust2",
+        "players":  7,
+        "maxPlayers":  10,
+        "ping":  42,
+        "online":  true,
+        "votes":  210,
+        "location":  "Türkiye",
+        "version":  "CS2",
+        "tags":  [
+                     "TR",
+                     "Retake"
+                 ],
+        "desc":  "7 yıllık Heliosgaming topluluğunun aktif TR Retake sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "TR Retake"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001886,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186257
+    },
+    {
+        "id":  "cs2-live-runaway-bhop",
+        "game":  "cs2",
+        "mode":  "Bhop",
+        "name":  "RunAway | BHOP • Timer (TR)",
+        "ip":  "185.171.25.74:27015",
+        "map":  "bhop_lunti",
+        "players":  2,
+        "maxPlayers":  20,
+        "ping":  41,
+        "online":  true,
+        "votes":  185,
+        "location":  "Türkiye",
+        "version":  "CS2",
+        "tags":  [
+                     "TR",
+                     "Bhop"
+                 ],
+        "desc":  "Timer, !ws ve !knife destekli Türkiye BunnyHop sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "Bhop Timer"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001885,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186257
+    },
+    {
+        "id":  "cs2-live-runaway-retake3",
+        "game":  "cs2",
+        "mode":  "Retake",
+        "name":  "RunAway | Retake #3 (TR)",
+        "ip":  "185.171.25.83:27015",
+        "map":  "de_dust2",
+        "players":  0,
+        "maxPlayers":  10,
+        "ping":  41,
+        "online":  true,
+        "votes":  150,
+        "location":  "Türkiye",
+        "version":  "CS2",
+        "tags":  [
+                     "TR",
+                     "Retake"
+                 ],
+        "desc":  "Türkiye lokasyonlu RunAway Retake #3 sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "TR Retake"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001884,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186257
+    },
+    {
+        "id":  "cs2-live-runaway-retake4",
+        "game":  "cs2",
+        "mode":  "Retake",
+        "name":  "RunAway | Retake #4 (TR)",
+        "ip":  "185.171.25.84:27015",
+        "map":  "de_dust2",
+        "players":  0,
+        "maxPlayers":  10,
+        "ping":  43,
+        "online":  true,
+        "votes":  142,
+        "location":  "Türkiye",
+        "version":  "CS2",
+        "tags":  [
+                     "TR",
+                     "Retake"
+                 ],
+        "desc":  "Türkiye lokasyonlu RunAway Retake #4 sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "TR Retake"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001883,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186257
+    },
+    {
+        "id":  "cs2-live-runaway-retake5",
+        "game":  "cs2",
+        "mode":  "Retake",
+        "name":  "RunAway | Retake #5 (TR)",
+        "ip":  "185.171.25.85:27015",
+        "map":  "de_dust2",
+        "players":  0,
+        "maxPlayers":  12,
+        "ping":  41,
+        "online":  true,
+        "votes":  138,
+        "location":  "Türkiye",
+        "version":  "CS2",
+        "tags":  [
+                     "TR",
+                     "Retake"
+                 ],
+        "desc":  "Türkiye lokasyonlu RunAway Retake #5 sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "TR Retake"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001882,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186257
+    },
+    {
+        "id":  "cs2-live-runaway-kz",
+        "game":  "cs2",
+        "mode":  "KZ Climb",
+        "name":  "RunAway | KZ Climb (TR)",
+        "ip":  "185.171.25.13:27015",
+        "map":  "kz_angina",
+        "players":  0,
+        "maxPlayers":  20,
+        "ping":  42,
+        "online":  true,
+        "votes":  160,
+        "location":  "Türkiye",
+        "version":  "CS2",
+        "tags":  [
+                     "TR",
+                     "KZ Climb"
+                 ],
+        "desc":  "Parkur ve tırmanma (KZ Climb) severler için TR CS2 sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "KZ Timer"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001881,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186257
+    },
+    {
+        "id":  "rust-live-rustoria-eumain",
+        "game":  "rust",
+        "mode":  "Vanilla",
+        "name":  "Rustoria.co - EU Main",
+        "ip":  "main.rustoria.uk:28015",
+        "map":  "Procedural Map",
+        "players":  220,
+        "maxPlayers":  500,
+        "ping":  90,
+        "online":  true,
+        "votes":  410,
+        "location":  "Avrupa",
+        "version":  "Rust",
+        "tags":  [
+                     "Vanilla",
+                     "EU Main"
+                 ],
+        "desc":  "Avrupa\u0027nın en popüler haftalık wipe Vanilla Rust sunucularından biri. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "Haftalık Main Wipe"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001875,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186257
+    },
+    {
+        "id":  "rust-live-rustoria-eumedium",
+        "game":  "rust",
+        "mode":  "Vanilla",
+        "name":  "Rustoria.co - EU Medium",
+        "ip":  "medium.rustoria.uk:28015",
+        "map":  "Procedural Map",
+        "players":  83,
+        "maxPlayers":  200,
+        "ping":  88,
+        "online":  true,
+        "votes":  320,
+        "location":  "Avrupa",
+        "version":  "Rust",
+        "tags":  [
+                     "Vanilla",
+                     "EU Medium"
+                 ],
+        "desc":  "Orta boyutlu haritada dengeli Avrupa Vanilla Rust deneyimi. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "Orta harita Vanilla"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001874,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186257
+    },
+    {
+        "id":  "rust-live-rustoria-eu10x",
+        "game":  "rust",
+        "mode":  "10x Modded",
+        "name":  "Rustoria.co - EU 10X (No BPs)",
+        "ip":  "10x.rustoria.uk:28015",
+        "map":  "Procedural Map",
+        "players":  25,
+        "maxPlayers":  250,
+        "ping":  95,
+        "online":  true,
+        "votes":  240,
+        "location":  "Avrupa",
+        "version":  "Rust",
+        "tags":  [
+                     "10x",
+                     "Kits"
+                 ],
+        "desc":  "Hızlı kaynak, Kits ve No BP özellikli 10x Modded Rust sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "10x Hızlı Kaynak \u0026 Kits"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001873,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186257
+    },
+    {
+        "id":  "rust-live-rustoria-eu2x",
+        "game":  "rust",
+        "mode":  "2x Modded",
+        "name":  "Rustoria.co - EU 2x Vanilla",
+        "ip":  "2x.rustoria.uk:28015",
+        "map":  "Procedural Map",
+        "players":  2,
+        "maxPlayers":  200,
+        "ping":  92,
+        "online":  true,
+        "votes":  205,
+        "location":  "Avrupa",
+        "version":  "Rust",
+        "tags":  [
+                     "2x",
+                     "No BP Wipe"
+                 ],
+        "desc":  "BP sıfırlaması olmayan 2x kaynak hızlı Avrupa Rust sunucusu. (Canlı A2S_INFO sorgusu)",
+        "features":  [
+                         "Gerçek canlı sunucu (A2S_INFO)",
+                         "2x Kaynak \u0026 No BP Wipe"
+                     ],
+        "owner":  "feymen",
+        "createdAt":  1734001872,
+        "liveSource":  "a2s",
+        "lastSynced":  1797186257
+    }
+]
