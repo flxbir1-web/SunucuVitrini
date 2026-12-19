@@ -189,7 +189,7 @@ function Query-MinecraftLive {
   param([string]$Address)
   try {
     $clean = $Address.Trim()
-    $headers = @{ "User-Agent" = "SunucuVitrini/2.0" }
+    $headers = @{ "User-Agent" = "KolayDB/2.0" }
     $resp = Invoke-RestMethod -Uri "https://api.mcsrvstat.us/3/$clean" -Headers $headers -TimeoutSec 5
     if ($resp -and $resp.online -eq $true) {
       return @{

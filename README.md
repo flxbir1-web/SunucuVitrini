@@ -1,4 +1,4 @@
-# SunucuVitrini
+# KolayDB
 
 Steam DB, Epic Games, Xbox Game Pass, Microsoft Store, PlayStation Store (PS Plus), canlı oyun haberleri ve çok oyunculu oyun sunucularını tek arayüzde toplayan web ve masaüstü uygulaması.
 
@@ -16,5 +16,5 @@ Ardından tarayıcıdan `http://localhost:8765/` adresini açın.
 
 ### Windows `.exe` Derleme (İsteğe Bağlı)
 ```powershell
-C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /optimize+ /target:winexe /win32icon:icon.ico /out:SunucuVitrini.exe /r:System.Windows.Forms.dll app-launcher.cs
+C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /optimize+ /target:winexe /win32icon:icon.ico /out:KolayDB.exe /r:System.Windows.Forms.dll app-launcher.cs
 ```

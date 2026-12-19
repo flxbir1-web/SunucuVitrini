@@ -5,7 +5,7 @@ using System.Net.Sockets;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace SunucuVitriniApp
+namespace KolayDBApp
 {
     internal static class Program
     {
@@ -40,7 +40,7 @@ namespace SunucuVitriniApp
                 {
                     MessageBox.Show(
                         "server.ps1 bulunamadi:\n" + serverScript,
-                        "SunucuVitrini",
+                        "KolayDB",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Error
                     );
@@ -68,7 +68,7 @@ namespace SunucuVitriniApp
                 {
                     MessageBox.Show(
                         "Sunucu baslatilamadi:\n" + ex.Message,
-                        "SunucuVitrini",
+                        "KolayDB",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Error
                     );
@@ -91,7 +91,7 @@ namespace SunucuVitriniApp
                     CleanupServer(serverProc, startedServerHere);
                     MessageBox.Show(
                         "Yerel sunucu zamaninda yanit vermedi.",
-                        "SunucuVitrini",
+                        "KolayDB",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Warning
                     );
@@ -104,7 +104,7 @@ namespace SunucuVitriniApp
             {
                 string profileDir = Path.Combine(
                     Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                    "SunucuVitrini",
+                    "KolayDB",
                     "AppProfile"
                 );
                 try { Directory.CreateDirectory(profileDir); } catch { }
