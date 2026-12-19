@@ -107,21 +107,104 @@ textarea {
   letter-spacing: -0.02em;
 }
 
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
-  background: var(--primary);
-  color: #fff;
-  font-size: 0.9rem;
-  font-weight: 800;
+.brand-logo-img {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  display: block;
+  flex-shrink: 0;
 }
 
 .brand-text strong {
-  color: #fff;
+  color: #3b82f6;
   font-weight: 800;
+}
+
+/* Intro Splash Screen */
+.intro-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: #0b0f17;
+  cursor: pointer;
+  opacity: 1;
+  transition: opacity 0.35s ease;
+}
+
+.intro-splash.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.intro-logo {
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  display: block;
+  box-shadow: 0 12px 32px rgba(37, 99, 235, 0.28);
+  animation: introDrop 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.intro-wordmark-wrap {
+  overflow: hidden;
+  animation: introSlideReveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+}
+
+.intro-wordmark {
+  display: inline-block;
+  font-size: 2.3rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #f8fafc;
+  white-space: nowrap;
+}
+
+.intro-wordmark strong {
+  color: #3b82f6;
+  font-weight: 800;
+}
+
+@keyframes introDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-76px) scale(0.84);
+  }
+  72% {
+    opacity: 1;
+    transform: translateY(6px) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes introSlideReveal {
+  0% {
+    opacity: 0;
+    transform: translateX(-22px);
+    clip-path: inset(0 100% 0 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-logo,
+  .intro-wordmark-wrap {
+    animation: none;
+  }
 }
 
 .topbar-actions {

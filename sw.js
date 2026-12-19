@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kolaydb-v5';
+const CACHE_NAME = 'kolaydb-v6';
 const SHELL_ASSETS = [
   '/',
   '/index.html',

@@ -2454,6 +2454,18 @@ function bindEvents() {
 }
 
 bindEvents();
+(function initIntroSplash() {
+  const splash = document.getElementById('introSplash');
+  if (!splash) return;
+  const hide = () => {
+    if (splash.classList.contains('is-hidden')) return;
+    splash.classList.add('is-hidden');
+    setTimeout(() => splash.remove(), 380);
+  };
+  splash.addEventListener('click', hide);
+  setTimeout(hide, 1650);
+})();
+
 switchMainView('home');
 checkSession();
 setTimeout(() => {
