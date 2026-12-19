@@ -37,14 +37,14 @@
       <nav class="topbar-actions" id="topbarActions">
         <button class="btn btn-ghost btn-sm nav-toggle-btn" id="btnToggleNav" type="button" aria-expanded="true" aria-controls="mainNavDrawer" title="Menüyü aç/kapat">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-          <span id="activeNavLabel">Ana Sayfa</span>
+          <span id="activeNavLabel">Menü</span>
         </button>
         <button class="btn btn-ghost btn-sm" id="btnFavoritesFilter" type="button" title="Favoriler">
           Favoriler <span class="badge-count" id="favCount">0</span>
         </button>
         <button class="btn btn-ghost btn-sm" id="btnInstallApp" type="button" title="Uygulama">Uygulama</button>
         <button class="btn btn-ghost btn-sm" id="btnRefreshAll" type="button" title="Yenile">Yenile</button>
-        <button class="btn btn-ghost btn-sm" id="btnOpenAddModal" type="button">+ Sunucu Ekle</button>
+        <button class="btn btn-ghost btn-sm" id="btnOpenAddModal" type="button">+ Ekle</button>
       </nav>
     </div>
 
@@ -69,18 +69,16 @@
       <section class="home-header">
         <div class="container">
           <div class="home-head-row">
-            <div>
-              <h1>Oyun Fiyatları ve Fırsatlar</h1>
-              <p class="home-meta-line" id="homeSubline">
-                Dolar: <strong id="homeStatRate">—</strong>
-                <span class="meta-sep">·</span>
-                <strong id="homeStatSteamDeals">—</strong> Steam indirimi
-                <span class="meta-sep">·</span>
-                <strong id="homeStatEpicDeals">—</strong> Epic indirimi
-                <span class="meta-sep">·</span>
-                <strong id="homeStatFree">—</strong> ücretsiz
-              </p>
-            </div>
+            <h1>Oyun Fiyatları</h1>
+            <p class="home-meta-line" id="homeSubline">
+              1 $ = <strong id="homeStatRate">—</strong>
+              <span class="meta-sep">·</span>
+              <strong id="homeStatSteamDeals">—</strong> Steam
+              <span class="meta-sep">·</span>
+              <strong id="homeStatEpicDeals">—</strong> Epic
+              <span class="meta-sep">·</span>
+              <strong id="homeStatFree">—</strong> ücretsiz
+            </p>
           </div>
 
           <div class="compare-panel" style="margin-top:14px;">
@@ -90,13 +88,12 @@
                   <circle cx="11" cy="11" r="8"></circle>
                   <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
-                <input type="search" id="compareInput" placeholder="Oyun ara: RDR 2, Cyberpunk 2077, Hogwarts Legacy, GTA V..." autocomplete="off" required />
+                <input type="search" id="compareInput" placeholder="Oyun ara..." autocomplete="off" required />
               </div>
               <button type="submit" class="btn btn-primary btn-sm">Karşılaştır</button>
             </form>
 
             <div class="quick-links" id="compareQuickChips">
-              <span class="quick-label">Popüler:</span>
               <button type="button" class="quick-link" data-cmp-q="Red Dead Redemption 2">RDR 2</button>
               <button type="button" class="quick-link" data-cmp-q="Cyberpunk 2077">Cyberpunk 2077</button>
               <button type="button" class="quick-link" data-cmp-q="Hogwarts Legacy">Hogwarts Legacy</button>
@@ -111,16 +108,16 @@
 
           <div class="section-block" style="margin-top:20px;">
             <div class="section-head">
-              <h2>Öne Çıkan Karşılaştırmalar</h2>
+              <h2>Fiyat Karşılaştırma</h2>
             </div>
             <div class="compare-grid" id="featuredCompareGrid"></div>
           </div>
 
           <div class="section-block hidden" id="homeSubFreeSection" style="margin-top:24px;">
             <div class="section-head">
-              <h2>Abonelikle Ücretsiz (Game Pass ve PS Plus)</h2>
+              <h2>Game Pass ve PS Plus</h2>
               <div class="sub-free-links">
-                <button type="button" class="btn-link" id="btnHomeGoXbox">Xbox Game Pass →</button>
+                <button type="button" class="btn-link" id="btnHomeGoXbox">Game Pass →</button>
                 <button type="button" class="btn-link" id="btnHomeGoPs">PS Plus →</button>
               </div>
             </div>
@@ -129,7 +126,7 @@
 
           <div class="section-block hidden" id="homeNewsSection" style="margin-top:24px;">
             <div class="section-head">
-              <h2>Oyun Haberleri</h2>
+              <h2>Haberler</h2>
               <button type="button" class="btn-link" id="btnRefreshNews">Yenile</button>
             </div>
             <div class="home-news-grid" id="homeNewsGrid"></div>
@@ -160,8 +157,8 @@
       <section class="hero hero-compact">
         <div class="container hero-inner">
           <div class="hero-copy">
-            <h1>Oyun Sunucuları</h1>
-            <p class="hero-sub" id="serversSubline">Garry's Mod • Minecraft • CS2 • Rust (Canlı Sunucular)</p>
+            <h1>Sunucular</h1>
+            <p class="hero-sub" id="serversSubline">Garry's Mod · Minecraft · CS2 · Rust</p>
           </div>
 
           <div class="stats-grid stats-4" aria-label="İstatistikler">
@@ -314,7 +311,7 @@
                 <span>İndirimde</span>
               </label>
 
-              <button type="button" class="btn btn-ghost btn-sm" id="btnRefreshSteam">↻ Steam Güncelle</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnRefreshSteam">Yenile</button>
             </div>
           </div>
         </div>
@@ -422,7 +419,7 @@
                 <option value="priceAsc">Fiyat (Artan)</option>
               </select>
 
-              <button type="button" class="btn btn-ghost btn-sm" id="btnRefreshEpic">↻ Epic Güncelle</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnRefreshEpic">Yenile</button>
             </div>
           </div>
         </div>
@@ -507,7 +504,7 @@
                 <option value="priceAsc">Fiyat (Artan)</option>
               </select>
 
-              <button type="button" class="btn btn-ghost btn-sm" id="btnRefreshStoreDb">↻ Güncelle</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnRefreshStoreDb">Yenile</button>
             </div>
           </div>
         </div>
@@ -558,7 +555,7 @@
 
   <footer class="footer" id="appFooter">
     <div class="container footer-inner">
-      <span><strong>KolayDB</strong> · kolaydb.info</span>
+      <span><strong>KolayDB</strong></span>
     </div>
   </footer>
 
@@ -700,7 +697,7 @@
         <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;">
           <div style="font-weight:600;margin-bottom:4px;">Windows Masaüstü</div>
           <p style="margin:0 0 10px;font-size:0.84rem;color:var(--text-muted);">
-            İndirip içindeki <strong>SunucuVitrini.exe</strong> dosyasını çalıştırarak ayrı pencerede kullanabilirsin.
+            <strong>SunucuVitrini.exe</strong> ile ayrı pencerede açılır.
           </p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <a class="btn btn-primary btn-sm" href="/SunucuVitrini-Windows.zip" download="SunucuVitrini-Windows.zip">ZIP İndir</a>
@@ -711,7 +708,7 @@
         <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;">
           <div style="font-weight:600;margin-bottom:4px;">Telefon ve Tarayıcı</div>
           <p style="margin:0 0 8px;font-size:0.84rem;color:var(--text-muted);">
-            Edge / Chrome adres çubuğundaki yükleme simgesinden veya mobilde <strong>Ana Ekrana Ekle</strong> seçeneğiyle kurabilirsin.
+            Tarayıcı menüsünden <strong>Ana Ekrana Ekle</strong> ile kurabilirsin.
           </p>
           <button type="button" class="btn btn-primary btn-sm hidden" id="btnTriggerPwaInstall">Şimdi Kur</button>
         </div>

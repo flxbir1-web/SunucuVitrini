@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sv-app-shell-v3';
+const CACHE_NAME = 'sv-app-shell-v4';
 const SHELL_ASSETS = [
   '/',
   '/index.html',

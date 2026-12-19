@@ -663,16 +663,11 @@ function renderServers() {
 
             <div class="player-bar-wrap">
               <div class="player-bar-header">
-                <span>Oyuncu</span>
                 <strong class="mono">${Number(s.players).toLocaleString('tr-TR')} / ${Number(s.maxPlayers).toLocaleString('tr-TR')}</strong>
               </div>
               <div class="player-bar">
                 <div class="player-bar-fill ${barClass}" style="width: ${pct}%"></div>
               </div>
-            </div>
-
-            <div class="tag-list">
-              ${(s.tags || []).slice(0, 2).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
             </div>
           </div>
 
@@ -1543,7 +1538,7 @@ function renderStoreDbView() {
   const items = getActiveStoreDbList();
   const hasFilters = storeDbState.search.trim() !== '' || storeDbState.sort !== 'rank';
   document.getElementById('btnStoreDbReset').classList.toggle('hidden', !hasFilters);
-  document.getElementById('storeDbSummary').textContent = `${items.length} oyun (${meta.title})`;
+  document.getElementById('storeDbSummary').textContent = `${items.length} oyun`;
 
   const tbody = document.getElementById('storeDbTableBody');
   const wrap = document.getElementById('storeDbTableWrap');
@@ -1675,11 +1670,11 @@ function renderCompareCard(cmp) {
     ms: 'Microsoft',
   };
 
-  let badgeHtml = '<span class="winner-pill single">Tek Mağazada</span>';
+  let badgeHtml = '<span class="winner-pill single">Tek mağaza</span>';
   if (storeNames[cmp.cheaper]) {
-    badgeHtml = `<span class="winner-pill ${escapeHtml(cmp.cheaper)}">${escapeHtml(storeNames[cmp.cheaper])} ₺${Number(cmp.diffTry).toLocaleString('tr-TR')} Daha Ucuz</span>`;
+    badgeHtml = `<span class="winner-pill ${escapeHtml(cmp.cheaper)}">${escapeHtml(storeNames[cmp.cheaper])} -₺${Number(cmp.diffTry).toLocaleString('tr-TR')}</span>`;
   } else if (cmp.cheaper === 'equal') {
-    badgeHtml = '<span class="winner-pill equal">Fiyatlar Yakın</span>';
+    badgeHtml = '<span class="winner-pill equal">Eşit</span>';
   }
 
   const boxes = [];
@@ -1746,7 +1741,7 @@ async function runCompare(query) {
   if (!query.trim()) return;
   const box = document.getElementById('compareResultBox');
   box.classList.remove('hidden');
-  box.innerHTML = '<div style="color:var(--text-muted);font-size:0.88rem">Tüm mağazalar karşılaştırılıyor...</div>';
+  box.innerHTML = '<div style="color:var(--text-muted);font-size:0.86rem">Aranıyor...</div>';
 
   try {
     const res = await fetch(`/api/compare?q=${encodeURIComponent(query.trim())}`, {
@@ -1827,7 +1822,7 @@ function renderHomeSubFree(xboxGamePass, psPlusGames) {
           ${it.image ? `<img class="sub-free-img" src="${escapeHtml(it.image)}" alt="${escapeHtml(it.title)}" loading="lazy" onerror="this.style.display='none'" />` : ''}
           <div class="sub-free-meta">
             <div class="sub-free-title" title="${escapeHtml(it.title)}">${escapeHtml(it.title)}</div>
-            <div class="sub-free-sub">${it.finalPrice > 0 ? `Normalde ${escapeHtml(it.finalFmt)}` : 'Abonelikle Ücretsiz'}</div>
+            <div class="sub-free-sub">${it.finalPrice > 0 ? escapeHtml(it.finalFmt) : 'Ücretsiz'}</div>
           </div>
         </div>
         <span class="sub-pill ${it.subKind === 'gp' ? 'is-gp' : 'is-ps'}">${escapeHtml(it.subLabel)}</span>
@@ -1855,11 +1850,10 @@ function renderHomeNews(newsItems) {
       (n) => `
       <a class="news-card" href="${escapeHtml(n.link)}" target="_blank" rel="noopener">
         <div class="news-meta">
-          <span class="news-cat">${escapeHtml(n.category || 'Oyun Haber')}</span>
-          <span class="news-date">${escapeHtml(n.source || '')}${n.pubDate ? ` • ${escapeHtml(n.pubDate)}` : ''}</span>
+          <span class="news-cat">${escapeHtml(n.category || 'Oyun')}</span>
+          <span class="news-date">${escapeHtml(n.pubDate || n.source || '')}</span>
         </div>
         <div class="news-title">${escapeHtml(n.title)}</div>
-        ${n.summary ? `<div class="news-desc">${escapeHtml(n.summary)}</div>` : ''}
       </a>
     `
     )
@@ -1944,19 +1938,6 @@ function switchMainView(view, opts = {}) {
   document.getElementById('navMicrosoft').classList.toggle('active', view === 'microsoft');
   document.getElementById('navPlaystation').classList.toggle('active', view === 'playstation');
   document.getElementById('navServers').classList.toggle('active', isServers);
-
-  const navLabels = {
-    home: 'Ana Sayfa',
-    steamdb: 'Steam DB',
-    epic: 'Epic Games',
-    xbox: 'Xbox',
-    microsoft: 'Microsoft',
-    playstation: 'PlayStation',
-    servers: 'Sunucular',
-  };
-  if (navLabels[view]) {
-    document.getElementById('activeNavLabel').textContent = navLabels[view];
-  }
 
   if (isHome && !homeState.data) {
     loadHome();
