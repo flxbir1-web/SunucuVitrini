@@ -162,31 +162,19 @@ function toggleNavMenu(forceOpen) {
 }
 
 function renderAuthBar() {
-  const authGate = document.getElementById('authGate');
-  const appShell = document.getElementById('appShell');
-  const mainNavWrap = document.getElementById('mainNavWrap');
-  const mainNavDrawer = document.getElementById('mainNavDrawer');
-  const topbarActions = document.getElementById('topbarActions');
-  const appFooter = document.getElementById('appFooter');
+  const loginBtn = document.getElementById('btnOpenLogin');
+  const userMenu = document.getElementById('userMenu');
   const badge = document.getElementById('userBadge');
   const adminBtn = document.getElementById('btnOpenAdmin');
 
   const isLoggedIn = Boolean(state.user);
-  authGate.classList.toggle('hidden', isLoggedIn);
-  appShell.classList.toggle('hidden', !isLoggedIn);
-  mainNavWrap.classList.toggle('hidden', !isLoggedIn);
-  topbarActions.classList.toggle('hidden', !isLoggedIn);
-  appFooter.classList.toggle('hidden', !isLoggedIn);
-  if (!isLoggedIn) {
-    if (mainNavDrawer) mainNavDrawer.classList.add('hidden');
-  } else {
-    toggleNavMenu(true);
-  }
+  if (loginBtn) loginBtn.classList.toggle('hidden', isLoggedIn);
+  if (userMenu) userMenu.classList.toggle('hidden', !isLoggedIn);
 
   if (state.user) {
     const isAdmin = state.user.role === 'admin';
     badge.className = `user-badge ${isAdmin ? 'is-admin' : ''}`;
-    badge.textContent = `${isAdmin ? '👑' : '👤'} ${state.user.username}`;
+    badge.textContent = state.user.username;
     adminBtn.classList.toggle('hidden', !isAdmin);
   } else {
     adminBtn.classList.add('hidden');
@@ -200,14 +188,19 @@ function setAuthMode(mode = 'login') {
     b.classList.toggle('active', b.dataset.authMode === mode);
   });
   const submitBtn = document.getElementById('authSubmitBtn');
-  submitBtn.textContent = mode === 'login' ? 'Giriş Yap' : 'Kayıt Ol ve Gir';
+  submitBtn.textContent = mode === 'login' ? 'Giriş Yap' : 'Kayıt Ol';
   document.getElementById('authPassword').autocomplete =
     mode === 'login' ? 'current-password' : 'new-password';
 }
 
 function openAuthModal(mode = 'login') {
   setAuthMode(mode);
-  renderAuthBar();
+  document.getElementById('authModal')?.classList.remove('hidden');
+  setTimeout(() => document.getElementById('authUsername')?.focus(), 40);
+}
+
+function closeAuthModal() {
+  document.getElementById('authModal')?.classList.add('hidden');
 }
 
 async function checkSession() {
@@ -240,18 +233,13 @@ async function logout() {
   }
   state.token = '';
   state.user = null;
-  state.servers = [];
-  sdbState.data = null;
-  epicState.data = null;
-  homeState.data = null;
-  storeDbState.caches = { xbox: null, microsoft: null, playstation: null };
   localStorage.removeItem(STORAGE_KEYS.TOKEN);
   document.getElementById('detailModal').classList.add('hidden');
   document.getElementById('addModal').classList.add('hidden');
   document.getElementById('adminModal').classList.add('hidden');
-  switchMainView('home');
   setAuthMode('login');
   renderAuthBar();
+  renderServers();
   showToast('Çıkış yapıldı.');
 }
 
@@ -294,7 +282,8 @@ async function renderAdminContent() {
                       ${
                         isSelf
                           ? '<span style="color:var(--text-dim);font-size:0.8rem">Ana Admin</span>'
-                          : `<button type="button" class="btn btn-ghost btn-sm" data-adm-role="${escapeHtml(u.username)}" data-next-role="${nextRole}">${nextRole === 'admin' ? 'Admin Yap' : 'Üye Yap'}</button>
+                          : `<button type="button" class="btn btn-ghost btn-sm" data-adm-pwd="${escapeHtml(u.username)}">Şifre</button>
+                             <button type="button" class="btn btn-ghost btn-sm" data-adm-role="${escapeHtml(u.username)}" data-next-role="${nextRole}">${nextRole === 'admin' ? 'Admin Yap' : 'Üye Yap'}</button>
                              <button type="button" class="btn btn-danger btn-sm" data-adm-deluser="${escapeHtml(u.username)}">Sil</button>`
                       }
                     </td>
@@ -394,17 +383,11 @@ async function renderAdminContent() {
 // ==========================================
 
 async function loadServers() {
-  if (!state.user) return;
   state.votedIds = new Set(loadJson(STORAGE_KEYS.VOTES, []));
   state.favoriteIds = new Set(loadJson(STORAGE_KEYS.FAVORITES, []));
 
   try {
     const res = await fetch('/api/servers', { headers: authHeaders() });
-    if (res.status === 401) {
-      state.user = null;
-      renderAuthBar();
-      return;
-    }
     if (res.ok) {
       const data = await res.json();
       if (Array.isArray(data)) state.servers = data;
@@ -420,7 +403,11 @@ async function loadServers() {
 }
 
 async function refreshLiveServers() {
-  if (!state.user) return;
+  if (!state.user) {
+    showToast('Canlı yenileme için giriş yapın.');
+    openAuthModal('login');
+    return;
+  }
   showToast('Canlı sunucular sorgulanıyor...');
   try {
     const res = await fetch('/api/servers/refresh', {
@@ -900,7 +887,11 @@ function resetFilters() {
 // ==========================================
 
 async function loadSteamDb(force = false) {
-  if (!state.user) return;
+  if (force && !state.user) {
+    showToast('Manuel güncelleme için giriş yapın.');
+    openAuthModal('login');
+    return;
+  }
   const summary = document.getElementById('sdbSummary');
   if (force) showToast('Steam verileri güncelleniyor...');
   summary.textContent = 'Steam verileri yükleniyor...';
@@ -910,11 +901,6 @@ async function loadSteamDb(force = false) {
       method: force ? 'POST' : 'GET',
       headers: authHeaders(),
     });
-    if (res.status === 401) {
-      state.user = null;
-      renderAuthBar();
-      return;
-    }
     if (!res.ok) throw new Error('Steam API error');
     sdbState.data = await res.json();
     if (sdbState.data?.usdTryRate) liveUsdTryRate = Number(sdbState.data.usdTryRate);
@@ -1079,7 +1065,11 @@ function renderSteamdbTable() {
 // ==========================================
 
 async function loadEpicGames(force = false) {
-  if (!state.user) return;
+  if (force && !state.user) {
+    showToast('Manuel güncelleme için giriş yapın.');
+    openAuthModal('login');
+    return;
+  }
   const summary = document.getElementById('epicSummary');
   if (force) showToast('Epic Games verileri güncelleniyor...');
   summary.textContent = 'Epic Games verileri yükleniyor...';
@@ -1089,11 +1079,6 @@ async function loadEpicGames(force = false) {
       method: force ? 'POST' : 'GET',
       headers: authHeaders(),
     });
-    if (res.status === 401) {
-      state.user = null;
-      renderAuthBar();
-      return;
-    }
     if (!res.ok) throw new Error('Epic API error');
     epicState.data = await res.json();
     if (epicState.data?.usdTryRate) liveUsdTryRate = Number(epicState.data.usdTryRate);
@@ -1141,7 +1126,7 @@ function renderEpicGiveaways() {
           }
           <div class="giveaway-info">
             <span class="giveaway-badge ${isUpcoming ? 'upcoming' : ''}">
-              ${isUpcoming ? '⏳ YAKINDA BEDAVA' : '🎁 ŞU AN BEDAVA'}
+              ${isUpcoming ? 'YAKINDA ÜCRETSİZ' : 'ŞU AN ÜCRETSİZ'}
             </span>
             <div class="giveaway-title" title="${escapeHtml(gw.title)}">${escapeHtml(gw.title)}</div>
             <div class="giveaway-time">${escapeHtml(timeText)}</div>
@@ -1441,7 +1426,11 @@ function formatTryPriceWithUsd(item) {
 }
 
 async function loadStoreDb(storeKey, force = false) {
-  if (!state.user) return;
+  if (force && !state.user) {
+    showToast('Manuel güncelleme için giriş yapın.');
+    openAuthModal('login');
+    return;
+  }
   const meta = STORE_DB_META[storeKey];
   if (!meta) return;
   storeDbState.activeStore = storeKey;
@@ -1464,11 +1453,6 @@ async function loadStoreDb(storeKey, force = false) {
       method: force ? 'POST' : 'GET',
       headers: authHeaders(),
     });
-    if (res.status === 401) {
-      state.user = null;
-      renderAuthBar();
-      return;
-    }
     if (!res.ok) throw new Error('Store API error');
     const data = await res.json();
     if (data.usdTryRate) liveUsdTryRate = Number(data.usdTryRate);
@@ -1489,9 +1473,9 @@ function renderStoreDbTabs(storeKey, data) {
     { key: 'free', label: `Ücretsiz (${(data.free || []).length})`, color: '#10b981' },
   ];
   if (storeKey === 'xbox' || storeKey === 'microsoft') {
-    tabs.splice(1, 0, { key: 'gamePass', label: `🎮 Game Pass Ücretsiz (${gpCount})`, color: '#22c55e' });
+    tabs.splice(1, 0, { key: 'gamePass', label: `Game Pass (${gpCount})`, color: '#22c55e' });
   } else if (storeKey === 'playstation') {
-    tabs.splice(1, 0, { key: 'psPlus', label: `🔵 PS Plus Ücretsiz (${(data.psPlus || []).length})`, color: '#3b82f6' });
+    tabs.splice(1, 0, { key: 'psPlus', label: `PS Plus (${(data.psPlus || []).length})`, color: '#3b82f6' });
   }
   if (!tabs.some((t) => t.key === storeDbState.tab)) {
     storeDbState.tab = 'all';
@@ -1585,9 +1569,9 @@ function renderStoreDbView() {
       const isGp = (storeKey === 'xbox' || storeKey === 'microsoft') && item.gamePassFree !== false;
       const isPsPlus = storeKey === 'playstation' && (storeDbState.tab === 'psPlus' || psPlusIds.has(item.id));
       const subBadge = isGp
-        ? `<span class="sub-pill is-gp">🎮 Game Pass ile Ücretsiz</span>`
+        ? `<span class="sub-pill is-gp">Game Pass</span>`
         : isPsPlus
-        ? `<span class="sub-pill is-ps">🔵 PS Plus Ücretsiz</span>`
+        ? `<span class="sub-pill is-ps">PS Plus</span>`
         : '';
 
       return `
@@ -1640,7 +1624,7 @@ function openStoreGamePage(storeKey, item) {
         <div class="game-page-info">
           <div class="badge-row" style="margin-bottom:10px;">
             <span class="game-badge" style="color:${meta.color};background:rgba(255,255,255,0.08)">${escapeHtml(meta.badge)}</span>
-            ${isGp ? '<span class="sub-pill is-gp">🎮 Game Pass ile Ücretsiz</span>' : ''}
+            ${isGp ? '<span class="sub-pill is-gp">Game Pass ile Ücretsiz</span>' : ''}
           </div>
           <h1>${escapeHtml(item.title)}</h1>
           <p class="game-page-desc">${escapeHtml(item.description || `${meta.badge} kataloğundaki güncel oyun.`)}</p>
@@ -1759,7 +1743,7 @@ function renderCompareCard(cmp) {
 }
 
 async function runCompare(query) {
-  if (!state.user || !query.trim()) return;
+  if (!query.trim()) return;
   const box = document.getElementById('compareResultBox');
   box.classList.remove('hidden');
   box.innerHTML = '<div style="color:var(--text-muted);font-size:0.88rem">Tüm mağazalar karşılaştırılıyor...</div>';
@@ -1798,7 +1782,7 @@ function renderHomeGiveaways(giveaways) {
           ${gw.image ? `<img class="giveaway-img" src="${escapeHtml(gw.image)}" alt="${escapeHtml(gw.title)}" loading="lazy" />` : ''}
           <div class="giveaway-info">
             <span class="giveaway-badge ${isUpcoming ? 'upcoming' : ''}">
-              ${isUpcoming ? '⏳ YAKINDA BEDAVA' : '🎁 ŞU AN BEDAVA'}
+              ${isUpcoming ? 'YAKINDA ÜCRETSİZ' : 'ŞU AN ÜCRETSİZ'}
             </span>
             <div class="giveaway-title">${escapeHtml(gw.title)}</div>
             <div class="giveaway-time">${escapeHtml(timeText)}</div>
@@ -1818,13 +1802,13 @@ function renderHomeSubFree(xboxGamePass, psPlusGames) {
   const psItems = (psPlusGames || []).slice(0, 3).map((x) => ({
     ...x,
     subKind: 'ps',
-    subLabel: '🔵 PS Plus Ücretsiz',
+    subLabel: 'PS Plus',
   }));
   const gpNeed = Math.max(0, 6 - psItems.length);
   const gpItems = (xboxGamePass || []).slice(0, gpNeed).map((x) => ({
     ...x,
     subKind: 'gp',
-    subLabel: '🎮 Game Pass Ücretsiz',
+    subLabel: 'Game Pass',
   }));
   const combined = [...gpItems, ...psItems];
 
@@ -1883,14 +1867,8 @@ function renderHomeNews(newsItems) {
 }
 
 async function loadHome(force = false) {
-  if (!state.user) return;
   try {
-    const res = await fetch(force ? '/api/home?force=1' : '/api/home', { headers: authHeaders() });
-    if (res.status === 401) {
-      state.user = null;
-      renderAuthBar();
-      return;
-    }
+    const res = await fetch(force && state.user ? '/api/home?force=1' : '/api/home', { headers: authHeaders() });
     if (!res.ok) return;
     const d = await res.json();
     homeState.data = d;
@@ -2039,7 +2017,7 @@ function bindEvents() {
   document.getElementById('btnGamePageBack').addEventListener('click', () => switchMainView(lastBrowseView || 'home'));
   document.getElementById('resetLogo').addEventListener('click', (e) => {
     e.preventDefault();
-    if (state.user) switchMainView('home');
+    switchMainView('home');
   });
 
   document.getElementById('btnHomeGoXbox')?.addEventListener('click', () => {
@@ -2089,7 +2067,7 @@ function bindEvents() {
   document.getElementById('btnRefreshNews')?.addEventListener('click', async () => {
     try {
       showToast('Haberler yenileniyor...');
-      const res = await fetch('/api/news?force=1', { headers: authHeaders() });
+      const res = await fetch(state.user ? '/api/news?force=1' : '/api/news', { headers: authHeaders() });
       if (!res.ok) return;
       const d = await res.json();
       if (homeState.data) homeState.data.gameNews = d.items || [];
@@ -2184,7 +2162,13 @@ function bindEvents() {
     if (e.target === detailModal) detailModal.classList.add('hidden');
   });
 
-  // Auth Gate
+  // Auth Modal (Top-left Login Button)
+  const authModal = document.getElementById('authModal');
+  document.getElementById('btnOpenLogin')?.addEventListener('click', () => openAuthModal('login'));
+  document.getElementById('closeAuthModal')?.addEventListener('click', closeAuthModal);
+  authModal?.addEventListener('click', (e) => {
+    if (e.target === authModal) closeAuthModal();
+  });
   document.getElementById('btnLogout').addEventListener('click', logout);
 
   document.querySelectorAll('#authGateTabs [data-auth-mode]').forEach((btn) => {
@@ -2215,11 +2199,9 @@ function bindEvents() {
       state.user = data.user;
       localStorage.setItem(STORAGE_KEYS.TOKEN, state.token);
       e.target.reset();
+      closeAuthModal();
       renderAuthBar();
-      switchMainView('home');
-      setTimeout(() => {
-        if (state.user && state.servers.length === 0) loadServers();
-      }, 250);
+      renderServers();
       showToast(`Hoş geldin, ${state.user.username}!`);
     } catch {
       errEl.textContent = 'Sunucuya bağlanılamadı.';
@@ -2238,6 +2220,22 @@ function bindEvents() {
     btn.addEventListener('click', () => openAdminModal(btn.dataset.adminTab));
   });
   document.getElementById('adminBody').addEventListener('click', async (e) => {
+    const pwdBtn = e.target.closest('[data-adm-pwd]');
+    if (pwdBtn) {
+      const username = pwdBtn.dataset.admPwd;
+      const newPassword = prompt(`${username} için yeni şifre (en az 4 karakter):`);
+      if (!newPassword) return;
+      const res = await fetch('/api/admin/password', {
+        method: 'POST',
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({ username, newPassword }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) showToast(`${username} şifresi güncellendi.`);
+      else showToast(data.error || 'Şifre güncellenemedi.');
+      return;
+    }
+
     const roleBtn = e.target.closest('[data-adm-role]');
     if (roleBtn) {
       const username = roleBtn.dataset.admRole;
@@ -2465,23 +2463,21 @@ function bindEvents() {
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      toggleNavMenu(false);
+      closeAuthModal();
       detailModal.classList.add('hidden');
       addModal.classList.add('hidden');
       adminModal.classList.add('hidden');
+      document.getElementById('installModal')?.classList.add('hidden');
     }
   });
 }
 
 bindEvents();
-checkSession().then(() => {
-  if (state.user) {
-    switchMainView('home');
-    setTimeout(() => {
-      if (state.user && state.servers.length === 0) loadServers();
-    }, 250);
-  }
-});
+switchMainView('home');
+checkSession();
+setTimeout(() => {
+  if (state.servers.length === 0) loadServers();
+}, 250);
 
 // ==========================================
 // PWA Service Worker & App Install Modal
@@ -2515,7 +2511,7 @@ checkSession().then(() => {
     deferredPrompt = null;
     if (pwaTriggerBtn) pwaTriggerBtn.classList.add('hidden');
     if (installModal) installModal.classList.add('hidden');
-    showToast('SunucuVitrini uygulama olarak kuruldu!');
+    showToast('KolayDB uygulama olarak kuruldu.');
   });
 
   const openInstallModal = () => {

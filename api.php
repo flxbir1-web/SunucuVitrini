@@ -126,7 +126,7 @@ function ensure_auth_store(): void {
             'username' => 'oguler',
             'role' => 'admin',
             'salt' => $salt2,
-            'hash' => salted_hash('1234', $salt2),
+            'hash' => salted_hash('2312', $salt2),
             'createdAt' => time(),
         ]);
         write_json_file(USERS_FILE, $users);
@@ -1217,7 +1217,7 @@ if ($method === 'POST' && $path === '/api/auth/password') {
 }
 
 // --- ADMIN ---
-if ($path === '/api/admin/users' || $path === '/api/admin/role') {
+if ($path === '/api/admin/users' || $path === '/api/admin/role' || $path === '/api/admin/password') {
     $me = get_authenticated_user();
     if (!$me || $me['role'] !== 'admin') send_json(403, ['error' => 'Admin yetkisi gerekli.']);
     $users = read_json_file(USERS_FILE, []);
@@ -1230,6 +1230,19 @@ if ($path === '/api/admin/users' || $path === '/api/admin/role') {
         ], $users));
     }
     $target = strtolower(trim((string)($bodyJson['username'] ?? '')));
+    if ($method === 'POST' && $path === '/api/admin/password') {
+        $newPwd = (string)($bodyJson['newPassword'] ?? '');
+        if (strlen($newPwd) < 4) send_json(400, ['error' => 'Şifre en az 4 karakter olmalı.']);
+        foreach ($users as &$u) {
+            if (($u['username'] ?? '') === $target) {
+                $u['salt'] = random_hex(16);
+                $u['hash'] = salted_hash($newPwd, $u['salt']);
+                write_json_file(USERS_FILE, $users);
+                send_json(200, ['ok' => true]);
+            }
+        }
+        send_json(404, ['error' => 'Kullanıcı bulunamadı.']);
+    }
     if ($target === 'feymen' || $target === $me['username']) {
         send_json(400, ['error' => 'Ana admin hesabı değiştirilemez.']);
     }
@@ -1248,12 +1261,10 @@ if ($path === '/api/admin/users' || $path === '/api/admin/role') {
     }
 }
 
-// All remaining endpoints require auth
+// --- PUBLIC READ-ONLY ENDPOINTS ---
 $me = get_authenticated_user();
-if (!$me) send_json(401, ['error' => 'Giriş yapmalısınız.']);
 
 if ($method === 'GET' && $path === '/api/steamdb') send_json(200, fetch_real_steamdb(false));
-if ($method === 'POST' && $path === '/api/steamdb/refresh') { @unlink(HOME_CACHE_FILE); send_json(200, fetch_real_steamdb(true)); }
 if ($method === 'GET' && $path === '/api/steam/game') {
     $aid = (int)($_GET['appid'] ?? 0);
     if ($aid <= 0) send_json(400, ['error' => 'appid gerekli.']);
@@ -1263,19 +1274,16 @@ if ($method === 'GET' && $path === '/api/steam/game') {
 }
 
 if ($method === 'GET' && $path === '/api/epic') send_json(200, fetch_real_epic(false));
-if ($method === 'POST' && $path === '/api/epic/refresh') { @unlink(HOME_CACHE_FILE); send_json(200, fetch_real_epic(true)); }
 
 if ($method === 'GET' && $path === '/api/xbox') send_json(200, fetch_real_ms_store('xbox', false));
-if ($method === 'POST' && $path === '/api/xbox/refresh') { @unlink(HOME_CACHE_FILE); send_json(200, fetch_real_ms_store('xbox', true)); }
 
 if ($method === 'GET' && $path === '/api/microsoft') send_json(200, fetch_real_ms_store('microsoft', false));
 if ($method === 'POST' && $path === '/api/microsoft/refresh') send_json(200, fetch_real_ms_store('microsoft', true));
 
 if ($method === 'GET' && $path === '/api/playstation') send_json(200, fetch_real_playstation(false));
-if ($method === 'POST' && $path === '/api/playstation/refresh') { @unlink(HOME_CACHE_FILE); send_json(200, fetch_real_playstation(true)); }
 
 if ($method === 'GET' && $path === '/api/news') {
-    $forceNews = (($_GET['force'] ?? '') === '1');
+    $forceNews = ($me !== null && ($_GET['force'] ?? '') === '1');
     if ($forceNews) @unlink(HOME_CACHE_FILE);
     send_json(200, fetch_real_game_news($forceNews));
 }
@@ -1288,7 +1296,7 @@ if ($method === 'GET' && $path === '/api/compare') {
 }
 
 if ($method === 'GET' && $path === '/api/home') {
-    $forceHome = (($_GET['force'] ?? '') === '1');
+    $forceHome = ($me !== null && ($_GET['force'] ?? '') === '1');
     $now = time();
     if (!$forceHome && is_file(HOME_CACHE_FILE) && ($now - @filemtime(HOME_CACHE_FILE)) < CACHE_TTL) {
         $rawHome = @file_get_contents(HOME_CACHE_FILE);
@@ -1331,6 +1339,16 @@ if ($method === 'GET' && $path === '/api/home') {
 if ($method === 'GET' && $path === '/api/servers') {
     send_json(200, read_json_file(SERVERS_FILE, []));
 }
+
+// All mutating / refresh endpoints require auth
+if (!$me) send_json(401, ['error' => 'Giriş yapmalısınız.']);
+
+if ($method === 'POST' && $path === '/api/steamdb/refresh') { @unlink(HOME_CACHE_FILE); send_json(200, fetch_real_steamdb(true)); }
+if ($method === 'POST' && $path === '/api/epic/refresh') { @unlink(HOME_CACHE_FILE); send_json(200, fetch_real_epic(true)); }
+if ($method === 'POST' && $path === '/api/xbox/refresh') { @unlink(HOME_CACHE_FILE); send_json(200, fetch_real_ms_store('xbox', true)); }
+if ($method === 'POST' && $path === '/api/microsoft/refresh') { @unlink(HOME_CACHE_FILE); send_json(200, fetch_real_ms_store('microsoft', true)); }
+if ($method === 'POST' && $path === '/api/playstation/refresh') { @unlink(HOME_CACHE_FILE); send_json(200, fetch_real_playstation(true)); }
+
 
 if ($method === 'POST' && $path === '/api/servers/refresh') {
     $list = read_json_file(SERVERS_FILE, []);

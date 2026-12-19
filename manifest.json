@@ -1,6 +1,6 @@
 {
-  "name": "SunucuVitrini — Oyun Fırsatları & Sunucular",
-  "short_name": "SunucuVitrini",
+  "name": "KolayDB — Oyun Fiyatları & Sunucular",
+  "short_name": "KolayDB",
   "description": "Canlı Steam DB, Epic Games, Xbox Game Pass, PlayStation fiyatları, oyun haberleri ve çok oyunculu sunucu listesi.",
   "start_url": "/",
   "scope": "/",

@@ -1744,13 +1744,40 @@ try {
         continue
       }
 
-      # --- STEAMDB REAL API (Auth required) ---
-      if ($method -eq "GET" -and $path -eq "/api/steamdb") {
+      if ($method -eq "POST" -and $path -eq "/api/admin/password") {
         $me = Get-AuthenticatedUser -Headers $req.Headers
-        if (-not $me) {
-          Send-Json -Stream $stream -StatusCode 401 -StatusText "Unauthorized" -JsonText '{"error":"Giriş yapmalısınız."}'
+        if (-not $me -or $me.role -ne "admin") {
+          Send-Json -Stream $stream -StatusCode 403 -StatusText "Forbidden" -JsonText '{"error":"Admin yetkisi gerekli."}'
           continue
         }
+        $p = $req.Body | ConvertFrom-Json
+        $target = ([string]$p.username).Trim().ToLowerInvariant()
+        $newPwd = [string]$p.newPassword
+        if ($newPwd.Length -lt 4) {
+          Send-Json -Stream $stream -StatusCode 400 -StatusText "Bad Request" -JsonText '{"error":"Şifre en az 4 karakter olmalı."}'
+          continue
+        }
+        $users = Read-JsonArray -FilePath $usersFile
+        $foundPwd = $false
+        foreach ($u in $users) {
+          if ($u.username -eq $target) {
+            $u.salt = New-RandomHex -Bytes 16
+            $u.hash = Get-SaltedHash -Password $newPwd -Salt $u.salt
+            $foundPwd = $true
+            break
+          }
+        }
+        if ($foundPwd) {
+          Write-JsonFile -FilePath $usersFile -Data $users
+          Send-Json -Stream $stream -StatusCode 200 -StatusText "OK" -JsonText '{"ok":true}'
+        } else {
+          Send-Json -Stream $stream -StatusCode 404 -StatusText "Not Found" -JsonText '{"error":"Kullanıcı bulunamadı."}'
+        }
+        continue
+      }
+
+      # --- STEAMDB REAL API (Public read) ---
+      if ($method -eq "GET" -and $path -eq "/api/steamdb") {
         $nowTs = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
         if ($script:memJsonCache.ContainsKey("steamdb") -and ($nowTs - $script:memJsonCache["steamdb"].ts) -lt 900) {
           Send-Json -Stream $stream -StatusCode 200 -StatusText "OK" -JsonText $script:memJsonCache["steamdb"].json
@@ -1779,11 +1806,6 @@ try {
       }
 
       if ($method -eq "GET" -and $path -eq "/api/steam/game") {
-        $me = Get-AuthenticatedUser -Headers $req.Headers
-        if (-not $me) {
-          Send-Json -Stream $stream -StatusCode 401 -StatusText "Unauthorized" -JsonText '{"error":"Giriş yapmalısınız."}'
-          continue
-        }
         if ($req.Query -match "appid=(\d+)") {
           $aid = [int]$Matches[1]
           $detail = Fetch-RealSteamGameDetail -AppId $aid
@@ -1798,13 +1820,8 @@ try {
         continue
       }
 
-      # --- EPIC GAMES REAL API (Auth required) ---
+      # --- EPIC GAMES REAL API (Public read) ---
       if ($method -eq "GET" -and $path -eq "/api/epic") {
-        $me = Get-AuthenticatedUser -Headers $req.Headers
-        if (-not $me) {
-          Send-Json -Stream $stream -StatusCode 401 -StatusText "Unauthorized" -JsonText '{"error":"Giriş yapmalısınız."}'
-          continue
-        }
         $nowTs = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
         if ($script:memJsonCache.ContainsKey("epic") -and ($nowTs - $script:memJsonCache["epic"].ts) -lt 900) {
           Send-Json -Stream $stream -StatusCode 200 -StatusText "OK" -JsonText $script:memJsonCache["epic"].json
@@ -1833,10 +1850,8 @@ try {
         continue
       }
 
-      # --- XBOX, MICROSOFT & PLAYSTATION REAL APIS ---
+      # --- XBOX, MICROSOFT & PLAYSTATION REAL APIS (Public read) ---
       if ($method -eq "GET" -and $path -eq "/api/xbox") {
-        $me = Get-AuthenticatedUser -Headers $req.Headers
-        if (-not $me) { Send-Json -Stream $stream -StatusCode 401 -StatusText "Unauthorized" -JsonText '{"error":"Giriş yapmalısınız."}'; continue }
         $nowTs = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
         if ($script:memJsonCache.ContainsKey("xbox") -and ($nowTs - $script:memJsonCache["xbox"].ts) -lt 900) {
           Send-Json -Stream $stream -StatusCode 200 -StatusText "OK" -JsonText $script:memJsonCache["xbox"].json
@@ -1862,8 +1877,6 @@ try {
       }
 
       if ($method -eq "GET" -and $path -eq "/api/microsoft") {
-        $me = Get-AuthenticatedUser -Headers $req.Headers
-        if (-not $me) { Send-Json -Stream $stream -StatusCode 401 -StatusText "Unauthorized" -JsonText '{"error":"Giriş yapmalısınız."}'; continue }
         $nowTs = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
         if ($script:memJsonCache.ContainsKey("microsoft") -and ($nowTs - $script:memJsonCache["microsoft"].ts) -lt 900) {
           Send-Json -Stream $stream -StatusCode 200 -StatusText "OK" -JsonText $script:memJsonCache["microsoft"].json
@@ -1888,8 +1901,6 @@ try {
       }
 
       if ($method -eq "GET" -and $path -eq "/api/playstation") {
-        $me = Get-AuthenticatedUser -Headers $req.Headers
-        if (-not $me) { Send-Json -Stream $stream -StatusCode 401 -StatusText "Unauthorized" -JsonText '{"error":"Giriş yapmalısınız."}'; continue }
         $nowTs = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
         if ($script:memJsonCache.ContainsKey("ps") -and ($nowTs - $script:memJsonCache["ps"].ts) -lt 900) {
           Send-Json -Stream $stream -StatusCode 200 -StatusText "OK" -JsonText $script:memJsonCache["ps"].json
@@ -1916,8 +1927,7 @@ try {
 
       if ($method -eq "GET" -and $path -eq "/api/news") {
         $me = Get-AuthenticatedUser -Headers $req.Headers
-        if (-not $me) { Send-Json -Stream $stream -StatusCode 401 -StatusText "Unauthorized" -JsonText '{"error":"Giriş yapmalısınız."}'; continue }
-        $isForceNews = ($req.Query -match "force=1")
+        $isForceNews = ($null -ne $me -and $req.Query -match "force=1")
         $news = if ($isForceNews) { Fetch-RealGameNews -Force } else { Fetch-RealGameNews }
         if ($isForceNews) { $script:memJsonCache.Remove("home") }
         Send-Json -Stream $stream -StatusCode 200 -StatusText "OK" -JsonText (ConvertTo-Json -InputObject $news -Depth 6 -Compress)
@@ -1925,11 +1935,6 @@ try {
       }
 
       if ($method -eq "GET" -and $path -eq "/api/compare") {
-        $me = Get-AuthenticatedUser -Headers $req.Headers
-        if (-not $me) {
-          Send-Json -Stream $stream -StatusCode 401 -StatusText "Unauthorized" -JsonText '{"error":"Giriş yapmalısınız."}'
-          continue
-        }
         $qVal = ""
         if ($req.Query -match "q=([^&]+)") {
           $qVal = [System.Uri]::UnescapeDataString(($Matches[1] -replace "\+", " "))
@@ -1943,11 +1948,7 @@ try {
 
       if ($method -eq "GET" -and $path -eq "/api/home") {
         $me = Get-AuthenticatedUser -Headers $req.Headers
-        if (-not $me) {
-          Send-Json -Stream $stream -StatusCode 401 -StatusText "Unauthorized" -JsonText '{"error":"Giriş yapmalısınız."}'
-          continue
-        }
-        $forceHome = ($req.Query -match "force=1")
+        $forceHome = ($null -ne $me -and $req.Query -match "force=1")
         $nowTs = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
 
         if (-not $forceHome) {
@@ -2012,13 +2013,8 @@ try {
         continue
       }
 
-      # --- SERVERS API (Auth required) ---
+      # --- SERVERS API (Public read) ---
       if ($method -eq "GET" -and $path -eq "/api/servers") {
-        $me = Get-AuthenticatedUser -Headers $req.Headers
-        if (-not $me) {
-          Send-Json -Stream $stream -StatusCode 401 -StatusText "Unauthorized" -JsonText '{"error":"Giriş yapmalısınız."}'
-          continue
-        }
         $list = @(Read-JsonArray -FilePath $serversFile)
         Send-Json -Stream $stream -StatusCode 200 -StatusText "OK" -JsonText (ConvertTo-Json -InputObject $list -Depth 6 -Compress)
         continue
