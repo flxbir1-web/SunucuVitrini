@@ -8,17 +8,30 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>KolayDB — Oyun Fiyatları, Haberler ve Sunucular</title>
   <link rel="manifest" href="/manifest.json" />
-  <link rel="icon" type="image/png" href="/icon-192.png?v=7" />
-  <link rel="apple-touch-icon" href="/icon-192.png?v=7" />
+  <link rel="icon" type="image/png" href="/icon-192.png?v=8" />
+  <link rel="apple-touch-icon" href="/icon-192.png?v=8" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
+  <script>
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem('kolaydb_settings_v1') || '{}');
+        if (s.theme === 'navy' || s.theme === 'light') {
+          document.documentElement.setAttribute('data-theme', s.theme);
+        }
+        if (s.introSplash === false) {
+          document.documentElement.classList.add('no-intro');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <div id="introSplash" class="intro-splash" aria-hidden="true">
     <div class="intro-brand">
-      <img src="icon-192.png?v=7" alt="KolayDB" class="intro-logo" width="68" height="68" />
+      <img src="icon-192.png?v=8" alt="KolayDB" class="intro-logo" width="68" height="68" />
       <div class="intro-wordmark-wrap">
         <span class="intro-wordmark">Kolay<strong>DB</strong></span>
       </div>
@@ -29,7 +42,7 @@
     <div class="container topbar-inner">
       <div class="topbar-left">
         <a href="#" class="brand" id="resetLogo">
-          <img src="icon-192.png?v=7" alt="" class="brand-logo-img" width="30" height="30" />
+          <img src="icon-192.png?v=8" alt="" class="brand-logo-img" width="30" height="30" />
           <span class="brand-text">Kolay<strong>DB</strong></span>
         </a>
 
@@ -52,6 +65,10 @@
           Favoriler <span class="badge-count" id="favCount">0</span>
         </button>
         <button class="btn btn-ghost btn-sm" id="btnInstallApp" type="button" title="Uygulama">Uygulama</button>
+        <button class="btn btn-ghost btn-sm" id="btnOpenSettings" type="button" title="Ayarlar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Ayarlar</span>
+        </button>
         <button class="btn btn-ghost btn-sm" id="btnRefreshAll" type="button" title="Yenile">Yenile</button>
         <button class="btn btn-ghost btn-sm" id="btnOpenAddModal" type="button">+ Ekle</button>
       </nav>
@@ -709,8 +726,8 @@
             <strong>KolayDB.exe</strong> ile ayrı pencerede açılır.
           </p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a class="btn btn-primary btn-sm" href="https://github.com/flxbir1-web/SunucuVitrini/releases/download/v1.2.4/KolayDB-Windows.zip" target="_blank" rel="noopener">ZIP İndir</a>
-            <a class="btn btn-ghost btn-sm" href="https://github.com/flxbir1-web/SunucuVitrini/releases/download/v1.2.4/KolayDB.exe" target="_blank" rel="noopener">Doğrudan EXE</a>
+            <a class="btn btn-primary btn-sm" href="https://github.com/flxbir1-web/SunucuVitrini/releases/download/v1.2.5/KolayDB-Windows.zip" target="_blank" rel="noopener">ZIP İndir</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/flxbir1-web/SunucuVitrini/releases/download/v1.2.5/KolayDB.exe" target="_blank" rel="noopener">Doğrudan EXE</a>
           </div>
         </div>
 
@@ -725,8 +742,129 @@
     </div>
   </div>
 
+  <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal settings-modal">
+      <div class="modal-header">
+        <div>
+          <h2 id="settingsModalTitle" style="margin:0;">Ayarlar</h2>
+        </div>
+        <button type="button" class="icon-btn" id="closeSettingsModal" aria-label="Kapat">×</button>
+      </div>
+      <div class="settings-body">
+        <section class="settings-section">
+          <div class="settings-section-title">Görünüm</div>
+          <div class="settings-row">
+            <div class="settings-label">
+              <strong>Tema</strong>
+              <span>Arayüz renk paleti</span>
+            </div>
+            <div class="settings-segmented" id="settingsThemeGroup" role="group" aria-label="Tema seçimi">
+              <button type="button" data-theme-opt="dark">Koyu</button>
+              <button type="button" data-theme-opt="navy">Lacivert</button>
+              <button type="button" data-theme-opt="light">Açık</button>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-label">
+              <strong>Açılış animasyonu</strong>
+              <span>Site açılırken KolayDB logosu düşsün</span>
+            </div>
+            <label class="settings-switch">
+              <input type="checkbox" id="settingIntroSplash" />
+              <span class="settings-slider"></span>
+            </label>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <div class="settings-section-title">Genel</div>
+          <div class="settings-row">
+            <div class="settings-label">
+              <strong>Açılış sayfası</strong>
+              <span>Siteye girildiğinde ilk açılacak bölüm</span>
+            </div>
+            <select id="settingStartView" class="settings-select">
+              <option value="home">Ana Sayfa</option>
+              <option value="steamdb">Steam DB</option>
+              <option value="epic">Epic Games</option>
+              <option value="xbox">Xbox</option>
+              <option value="microsoft">Microsoft</option>
+              <option value="playstation">PlayStation</option>
+              <option value="servers">Sunucular</option>
+            </select>
+          </div>
+          <div class="settings-row">
+            <div class="settings-label">
+              <strong>Kur karşılığı göster</strong>
+              <span>Fiyatların yanında parantez içi ₺ / $</span>
+            </div>
+            <label class="settings-switch">
+              <input type="checkbox" id="settingShowFx" />
+              <span class="settings-slider"></span>
+            </label>
+          </div>
+          <div class="settings-row">
+            <div class="settings-label">
+              <strong>Otomatik yenileme</strong>
+              <span>Açık sekmeyi belirli aralıkla güncelle</span>
+            </div>
+            <select id="settingAutoRefresh" class="settings-select">
+              <option value="0">Kapalı</option>
+              <option value="5">5 dk</option>
+              <option value="15">15 dk</option>
+              <option value="30">30 dk</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <div class="settings-section-title">Hesap</div>
+          <div id="settingsAccountGuest" class="settings-row">
+            <div class="settings-label">
+              <strong>Oturum açık değil</strong>
+              <span>Şifre değiştirmek için giriş yap</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="btnSettingsLogin">Giriş Yap</button>
+          </div>
+          <form id="settingsPasswordForm" class="settings-pwd-form hidden">
+            <div class="settings-label" style="margin-bottom:4px;">
+              <strong>Şifre değiştir</strong>
+              <span id="settingsAccountUser"></span>
+            </div>
+            <div class="settings-pwd-fields">
+              <input type="password" id="settingOldPassword" placeholder="Mevcut şifre" autocomplete="current-password" required />
+              <input type="password" id="settingNewPassword" placeholder="Yeni şifre (en az 4)" minlength="4" autocomplete="new-password" required />
+            </div>
+            <div class="settings-pwd-actions">
+              <span id="settingsPwdMsg" class="settings-msg hidden"></span>
+              <button type="submit" class="btn btn-primary btn-sm">Kaydet</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="settings-section">
+          <div class="settings-section-title">Veriler</div>
+          <div class="settings-row">
+            <div class="settings-label">
+              <strong>Favoriler</strong>
+              <span id="settingsFavMeta">0 kayıtlı sunucu</span>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnSettingsClearFavs">Temizle</button>
+          </div>
+          <div class="settings-row">
+            <div class="settings-label">
+              <strong>Varsayılan ayarlar</strong>
+              <span>Tüm tercihleri sıfırla</span>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnSettingsReset">Sıfırla</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

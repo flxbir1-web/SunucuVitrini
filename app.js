@@ -19,7 +19,33 @@ const STORAGE_KEYS = {
   TOKEN: 'sv_auth_token_v1',
   VOTES: 'sv_voted_ids_v1',
   FAVORITES: 'sv_favorite_ids_v1',
+  SETTINGS: 'kolaydb_settings_v1',
 };
+
+const DEFAULT_SETTINGS = {
+  theme: 'dark',
+  introSplash: true,
+  startView: 'home',
+  showFxConversion: true,
+  autoRefreshMin: 0,
+};
+
+function loadSettings() {
+  const saved = loadJson(STORAGE_KEYS.SETTINGS, {});
+  const validViews = new Set(['home', 'steamdb', 'epic', 'xbox', 'microsoft', 'playstation', 'servers']);
+  const validThemes = new Set(['dark', 'navy', 'light']);
+  const validMins = new Set([0, 5, 15, 30]);
+  return {
+    theme: validThemes.has(saved?.theme) ? saved.theme : DEFAULT_SETTINGS.theme,
+    introSplash: typeof saved?.introSplash === 'boolean' ? saved.introSplash : DEFAULT_SETTINGS.introSplash,
+    startView: validViews.has(saved?.startView) ? saved.startView : DEFAULT_SETTINGS.startView,
+    showFxConversion: typeof saved?.showFxConversion === 'boolean' ? saved.showFxConversion : DEFAULT_SETTINGS.showFxConversion,
+    autoRefreshMin: validMins.has(Number(saved?.autoRefreshMin)) ? Number(saved.autoRefreshMin) : DEFAULT_SETTINGS.autoRefreshMin,
+  };
+}
+
+let userSettings = loadSettings();
+let autoRefreshTimer = null;
 
 const state = {
   servers: [],
@@ -76,6 +102,7 @@ let lastBrowseView = 'home';
 let liveUsdTryRate = null;
 
 function formatTryFromUsd(usd) {
+  if (!userSettings.showFxConversion) return '';
   if (!liveUsdTryRate || !(usd > 0)) return '';
   const tl = usd * liveUsdTryRate;
   const formatted = tl >= 10
@@ -85,6 +112,7 @@ function formatTryFromUsd(usd) {
 }
 
 function formatUsdFromTryCents(cents) {
+  if (!userSettings.showFxConversion) return '';
   if (!liveUsdTryRate || !(cents > 0)) return '';
   const usd = (cents / 100) / liveUsdTryRate;
   return ` ($${usd.toFixed(2)})`;
@@ -179,6 +207,97 @@ function renderAuthBar() {
   } else {
     adminBtn.classList.add('hidden');
   }
+  syncSettingsAccountUI();
+}
+
+function applyTheme(theme) {
+  const root = document.documentElement;
+  if (theme === 'navy' || theme === 'light') {
+    root.setAttribute('data-theme', theme);
+  } else {
+    root.removeAttribute('data-theme');
+  }
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) {
+    metaTheme.content = theme === 'light' ? '#f4f6f9' : theme === 'navy' ? '#0b0f1a' : '#0f1115';
+  }
+}
+
+function saveSettings() {
+  saveJson(STORAGE_KEYS.SETTINGS, userSettings);
+}
+
+function refreshActiveViewSilent() {
+  if (sdbState.mainView === 'home') return loadHome(true);
+  if (sdbState.mainView === 'steamdb') return loadSteamDb(true);
+  if (sdbState.mainView === 'epic') return loadEpicGames(true);
+  if (sdbState.mainView === 'xbox' || sdbState.mainView === 'microsoft' || sdbState.mainView === 'playstation') {
+    return loadStoreDb(sdbState.mainView, true);
+  }
+  if (sdbState.mainView === 'servers') return refreshLiveServers();
+  return null;
+}
+
+function setupAutoRefresh() {
+  if (autoRefreshTimer) {
+    clearInterval(autoRefreshTimer);
+    autoRefreshTimer = null;
+  }
+  if (userSettings.autoRefreshMin > 0) {
+    autoRefreshTimer = setInterval(() => {
+      if (!document.hidden) refreshActiveViewSilent();
+    }, userSettings.autoRefreshMin * 60 * 1000);
+  }
+}
+
+function rerenderActivePrices() {
+  if (sdbState.data) renderSteamdbTable();
+  if (epicState.data) renderEpicTable();
+  if (sdbState.mainView === 'xbox' || sdbState.mainView === 'microsoft' || sdbState.mainView === 'playstation') {
+    if (storeDbState.caches[sdbState.mainView]) renderStoreDbView();
+  }
+  if (homeState.data) renderHomeSections(homeState.data);
+}
+
+function syncSettingsAccountUI() {
+  const guestRow = document.getElementById('settingsAccountGuest');
+  const pwdForm = document.getElementById('settingsPasswordForm');
+  const userTxt = document.getElementById('settingsAccountUser');
+  if (!guestRow || !pwdForm) return;
+  const loggedIn = Boolean(state.user);
+  guestRow.classList.toggle('hidden', loggedIn);
+  pwdForm.classList.toggle('hidden', !loggedIn);
+  if (loggedIn && userTxt) {
+    userTxt.textContent = `${state.user.username} hesabı`;
+  }
+}
+
+function syncSettingsUI() {
+  document.querySelectorAll('#settingsThemeGroup [data-theme-opt]').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.themeOpt === userSettings.theme);
+  });
+  const introEl = document.getElementById('settingIntroSplash');
+  if (introEl) introEl.checked = userSettings.introSplash;
+  const startEl = document.getElementById('settingStartView');
+  if (startEl) startEl.value = userSettings.startView;
+  const fxEl = document.getElementById('settingShowFx');
+  if (fxEl) fxEl.checked = userSettings.showFxConversion;
+  const arEl = document.getElementById('settingAutoRefresh');
+  if (arEl) arEl.value = String(userSettings.autoRefreshMin);
+  const favMeta = document.getElementById('settingsFavMeta');
+  if (favMeta) favMeta.textContent = `${state.favoriteIds.size} kayıtlı sunucu`;
+  const pwdMsg = document.getElementById('settingsPwdMsg');
+  if (pwdMsg) pwdMsg.classList.add('hidden');
+  syncSettingsAccountUI();
+}
+
+function openSettingsModal() {
+  syncSettingsUI();
+  document.getElementById('settingsModal')?.classList.remove('hidden');
+}
+
+function closeSettingsModal() {
+  document.getElementById('settingsModal')?.classList.add('hidden');
 }
 
 function setAuthMode(mode = 'login') {
@@ -1677,13 +1796,14 @@ function renderCompareCard(cmp) {
     badgeHtml = '<span class="winner-pill equal">Eşit</span>';
   }
 
+  const showFx = userSettings.showFxConversion;
   const boxes = [];
   if (s) {
     boxes.push(`
       <a class="store-box ${cmp.cheaper === 'steam' ? 'is-cheaper' : ''}" href="${escapeHtml(s.storeUrl)}" target="_blank" rel="noopener">
         <span class="store-name">Steam DB ${s.discountPct > 0 ? `(-%${s.discountPct})` : ''}</span>
         <span class="store-price mono">${s.isFree ? 'Ücretsiz' : `$${Number(s.finalUsd).toFixed(2)}`}</span>
-        <span class="store-sub">${s.isFree ? 'Steam Mağaza' : `≈ ₺${Math.round(s.tryValue).toLocaleString('tr-TR')}`}</span>
+        <span class="store-sub">${s.isFree ? 'Steam Mağaza' : showFx ? `≈ ₺${Math.round(s.tryValue).toLocaleString('tr-TR')}` : 'Steam Mağaza'}</span>
       </a>
     `);
   }
@@ -1692,7 +1812,7 @@ function renderCompareCard(cmp) {
       <a class="store-box ${cmp.cheaper === 'epic' ? 'is-cheaper' : ''}" href="${escapeHtml(e.storeUrl)}" target="_blank" rel="noopener">
         <span class="store-name">Epic Games ${e.discountPct > 0 ? `(-%${e.discountPct})` : ''}</span>
         <span class="store-price mono">${e.isFree ? 'Ücretsiz' : escapeHtml(e.discountFmt)}</span>
-        <span class="store-sub">${e.isFree ? 'Epic Store' : `≈ $${Number(e.usdValue).toFixed(2)}`}</span>
+        <span class="store-sub">${e.isFree ? 'Epic Store' : showFx ? `≈ $${Number(e.usdValue).toFixed(2)}` : 'Epic Store'}</span>
       </a>
     `);
   }
@@ -1701,7 +1821,7 @@ function renderCompareCard(cmp) {
       <a class="store-box ${cmp.cheaper === 'ps' ? 'is-cheaper' : ''}" href="${escapeHtml(ps.storeUrl)}" target="_blank" rel="noopener">
         <span class="store-name">PlayStation ${ps.discountPct > 0 ? `(-%${ps.discountPct})` : ''}</span>
         <span class="store-price mono">${ps.isFree ? 'Ücretsiz' : escapeHtml(ps.discountFmt)}</span>
-        <span class="store-sub">${ps.isFree ? 'PS Store TR' : `≈ $${Number(ps.usdValue).toFixed(2)}`}</span>
+        <span class="store-sub">${ps.isFree ? 'PS Store TR' : showFx ? `≈ $${Number(ps.usdValue).toFixed(2)}` : 'PS Store TR'}</span>
       </a>
     `);
   }
@@ -1710,7 +1830,7 @@ function renderCompareCard(cmp) {
       <a class="store-box ${cmp.cheaper === 'xbox' ? 'is-cheaper' : ''}" href="${escapeHtml(xb.storeUrl)}" target="_blank" rel="noopener">
         <span class="store-name">Xbox ${xb.discountPct > 0 ? `(-%${xb.discountPct})` : ''}</span>
         <span class="store-price mono">${xb.isFree ? 'Ücretsiz' : escapeHtml(xb.discountFmt)}</span>
-        <span class="store-sub">${xb.isFree ? 'Xbox Store' : `≈ $${Number(xb.usdValue).toFixed(2)}`}</span>
+        <span class="store-sub">${xb.isFree ? 'Xbox Store' : showFx ? `≈ $${Number(xb.usdValue).toFixed(2)}` : 'Xbox Store'}</span>
       </a>
     `);
   }
@@ -1719,7 +1839,7 @@ function renderCompareCard(cmp) {
       <a class="store-box ${cmp.cheaper === 'ms' ? 'is-cheaper' : ''}" href="${escapeHtml(ms.storeUrl)}" target="_blank" rel="noopener">
         <span class="store-name">Microsoft ${ms.discountPct > 0 ? `(-%${ms.discountPct})` : ''}</span>
         <span class="store-price mono">${ms.isFree ? 'Ücretsiz' : escapeHtml(ms.discountFmt)}</span>
-        <span class="store-sub">${ms.isFree ? 'MS Store PC' : `≈ $${Number(ms.usdValue).toFixed(2)}`}</span>
+        <span class="store-sub">${ms.isFree ? 'MS Store PC' : showFx ? `≈ $${Number(ms.usdValue).toFixed(2)}` : 'MS Store PC'}</span>
       </a>
     `);
   }
@@ -1860,6 +1980,46 @@ function renderHomeNews(newsItems) {
     .join('');
 }
 
+function renderHomeSections(d) {
+  if (!d) return;
+  const featGrid = document.getElementById('featuredCompareGrid');
+  if (featGrid) {
+    featGrid.innerHTML = (d.featuredCompare || []).map((c) => renderCompareCard(c)).join('');
+  }
+  const steamList = document.getElementById('homeSteamDeals');
+  if (steamList) {
+    steamList.innerHTML = (d.steamDeals || [])
+      .map(
+        (it) => `
+        <div class="home-deal-row" data-home-steam="${it.appId}">
+          <div class="home-deal-left">
+            ${it.capsule ? `<img class="home-deal-img" src="${escapeHtml(it.capsule)}" alt="${escapeHtml(it.name)}" loading="lazy" onerror="this.style.display='none'" />` : ''}
+            <span class="home-deal-title">${escapeHtml(it.name)}</span>
+          </div>
+          ${formatSteamPrice(it)}
+        </div>
+      `
+      )
+      .join('');
+  }
+  const epicList = document.getElementById('homeEpicDeals');
+  if (epicList) {
+    epicList.innerHTML = (d.epicDeals || [])
+      .map(
+        (it) => `
+        <div class="home-deal-row" data-home-epic="${escapeHtml(it.id)}">
+          <div class="home-deal-left">
+            ${it.image ? `<img class="home-deal-img" src="${escapeHtml(it.image)}" alt="${escapeHtml(it.title)}" loading="lazy" onerror="this.style.display='none'" />` : ''}
+            <span class="home-deal-title">${escapeHtml(it.title)}</span>
+          </div>
+          ${formatEpicPrice(it)}
+        </div>
+      `
+      )
+      .join('');
+  }
+}
+
 async function loadHome(force = false) {
   try {
     const res = await fetch(force && state.user ? '/api/home?force=1' : '/api/home', { headers: authHeaders() });
@@ -1874,42 +2034,9 @@ async function loadHome(force = false) {
     document.getElementById('homeStatFree').textContent = (d.epicGiveaways || []).length;
 
     renderHomeGiveaways(d.epicGiveaways || []);
-
-    const featGrid = document.getElementById('featuredCompareGrid');
-    featGrid.innerHTML = (d.featuredCompare || []).map((c) => renderCompareCard(c)).join('');
-
     renderHomeSubFree(d.xboxGamePass || [], d.psPlusGames || []);
     renderHomeNews(d.gameNews || []);
-
-    const steamList = document.getElementById('homeSteamDeals');
-    steamList.innerHTML = (d.steamDeals || [])
-      .map(
-        (it) => `
-        <div class="home-deal-row" data-home-steam="${it.appId}">
-          <div class="home-deal-left">
-            ${it.capsule ? `<img class="home-deal-img" src="${escapeHtml(it.capsule)}" alt="${escapeHtml(it.name)}" loading="lazy" onerror="this.style.display='none'" />` : ''}
-            <span class="home-deal-title">${escapeHtml(it.name)}</span>
-          </div>
-          ${formatSteamPrice(it)}
-        </div>
-      `
-      )
-      .join('');
-
-    const epicList = document.getElementById('homeEpicDeals');
-    epicList.innerHTML = (d.epicDeals || [])
-      .map(
-        (it) => `
-        <div class="home-deal-row" data-home-epic="${escapeHtml(it.id)}">
-          <div class="home-deal-left">
-            ${it.image ? `<img class="home-deal-img" src="${escapeHtml(it.image)}" alt="${escapeHtml(it.title)}" loading="lazy" onerror="this.style.display='none'" />` : ''}
-            <span class="home-deal-title">${escapeHtml(it.title)}</span>
-          </div>
-          ${formatEpicPrice(it)}
-        </div>
-      `
-      )
-      .join('');
+    renderHomeSections(d);
   } catch {
     // ignore
   }
@@ -2442,9 +2569,100 @@ function bindEvents() {
     if (item) openStoreGamePage(storeDbState.activeStore, item);
   });
 
+  // Settings Modal
+  const settingsModal = document.getElementById('settingsModal');
+  document.getElementById('btnOpenSettings')?.addEventListener('click', openSettingsModal);
+  document.getElementById('closeSettingsModal')?.addEventListener('click', closeSettingsModal);
+  settingsModal?.addEventListener('click', (e) => {
+    if (e.target === settingsModal) closeSettingsModal();
+  });
+  document.getElementById('settingsThemeGroup')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-theme-opt]');
+    if (!btn) return;
+    userSettings.theme = btn.dataset.themeOpt;
+    saveSettings();
+    applyTheme(userSettings.theme);
+    syncSettingsUI();
+    showToast(`Tema: ${btn.textContent}`);
+  });
+  document.getElementById('settingIntroSplash')?.addEventListener('change', (e) => {
+    userSettings.introSplash = e.target.checked;
+    saveSettings();
+    showToast(userSettings.introSplash ? 'Açılış animasyonu açıldı.' : 'Açılış animasyonu kapatıldı.');
+  });
+  document.getElementById('settingStartView')?.addEventListener('change', (e) => {
+    userSettings.startView = e.target.value;
+    saveSettings();
+    showToast('Açılış sayfası kaydedildi.');
+  });
+  document.getElementById('settingShowFx')?.addEventListener('change', (e) => {
+    userSettings.showFxConversion = e.target.checked;
+    saveSettings();
+    rerenderActivePrices();
+    showToast(userSettings.showFxConversion ? 'Kur karşılıkları gösteriliyor.' : 'Kur karşılıkları gizlendi.');
+  });
+  document.getElementById('settingAutoRefresh')?.addEventListener('change', (e) => {
+    userSettings.autoRefreshMin = Number(e.target.value) || 0;
+    saveSettings();
+    setupAutoRefresh();
+    showToast(userSettings.autoRefreshMin > 0 ? `Otomatik yenileme: ${userSettings.autoRefreshMin} dk` : 'Otomatik yenileme kapatıldı.');
+  });
+  document.getElementById('btnSettingsLogin')?.addEventListener('click', () => {
+    closeSettingsModal();
+    openAuthModal('login');
+  });
+  document.getElementById('settingsPasswordForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const oldPassword = document.getElementById('settingOldPassword').value;
+    const newPassword = document.getElementById('settingNewPassword').value;
+    const msgEl = document.getElementById('settingsPwdMsg');
+    msgEl.classList.add('hidden');
+    try {
+      const res = await fetch('/api/auth/password', {
+        method: 'POST',
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({ oldPassword, newPassword }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        msgEl.textContent = data.error || 'Şifre güncellenemedi.';
+        msgEl.className = 'settings-msg is-err';
+        return;
+      }
+      e.target.reset();
+      msgEl.textContent = 'Şifre güncellendi.';
+      msgEl.className = 'settings-msg is-ok';
+      showToast('Şifren güncellendi.');
+    } catch {
+      msgEl.textContent = 'Sunucuya bağlanılamadı.';
+      msgEl.className = 'settings-msg is-err';
+    }
+  });
+  document.getElementById('btnSettingsClearFavs')?.addEventListener('click', () => {
+    state.favoriteIds.clear();
+    saveJson(STORAGE_KEYS.FAVORITES, []);
+    state.onlyFavorites = false;
+    document.getElementById('btnFavoritesFilter')?.classList.remove('active');
+    const favCount = document.getElementById('favCount');
+    if (favCount) favCount.textContent = '0';
+    renderServers();
+    syncSettingsUI();
+    showToast('Favoriler temizlendi.');
+  });
+  document.getElementById('btnSettingsReset')?.addEventListener('click', () => {
+    userSettings = { ...DEFAULT_SETTINGS };
+    saveSettings();
+    applyTheme(userSettings.theme);
+    setupAutoRefresh();
+    rerenderActivePrices();
+    syncSettingsUI();
+    showToast('Ayarlar varsayılana sıfırlandı.');
+  });
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeAuthModal();
+      closeSettingsModal();
       detailModal.classList.add('hidden');
       addModal.classList.add('hidden');
       adminModal.classList.add('hidden');
@@ -2453,10 +2671,16 @@ function bindEvents() {
   });
 }
 
+applyTheme(userSettings.theme);
+setupAutoRefresh();
 bindEvents();
 (function initIntroSplash() {
   const splash = document.getElementById('introSplash');
   if (!splash) return;
+  if (!userSettings.introSplash) {
+    splash.remove();
+    return;
+  }
   const hide = () => {
     if (splash.classList.contains('is-hidden')) return;
     splash.classList.add('is-hidden');
@@ -2466,7 +2690,7 @@ bindEvents();
   setTimeout(hide, 1650);
 })();
 
-switchMainView('home');
+switchMainView(userSettings.startView || 'home');
 checkSession();
 setTimeout(() => {
   if (state.servers.length === 0) loadServers();
