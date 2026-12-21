@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>KolayDB</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="head">
+    <img src="icons/icon48.png" alt="KolayDB" width="24" height="24" class="logo" />
+    <span class="brand">Kolay<strong>DB</strong></span>
+    <a class="head-link" href="https://kolaydb.info/" target="_blank" rel="noopener">Siteye Git ↗</a>
+  </header>
+
+  <form id="searchForm" class="search-row">
+    <input type="search" id="searchInput" placeholder="Oyun ara (ör. RDR 2, Hello Neighbor)" autocomplete="off" required />
+    <button type="submit">Ara</button>
+  </form>
+
+  <section id="resultBox" class="result-box hidden"></section>
+
+  <label class="toggle-row">
+    <span>Mağaza sayfalarında otomatik göster</span>
+    <input type="checkbox" id="autoBannerToggle" checked />
+  </label>
+
+  <label class="toggle-row">
+    <span>Steam'de doları TL'ye çevir</span>
+    <input type="checkbox" id="usdToTryToggle" checked />
+  </label>
+
+  <div id="rateLine" class="rate-line"></div>
+
+  <nav class="quick-links">
+    <a href="https://kolaydb.info/" target="_blank" rel="noopener">Ana Sayfa</a>
+    <a href="https://kolaydb.info/firsatlar" target="_blank" rel="noopener">Fırsatlar</a>
+    <a href="https://kolaydb.info/ucretsiz" target="_blank" rel="noopener">Ücretsizler</a>
+  </nav>
+
+  <script src="popup.js"></script>
+</body>
+</html>
